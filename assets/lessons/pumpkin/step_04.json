@@ -4,45 +4,49 @@
     "width": 512.0,
     "height": 512.0
   },
-  "background": "#FFF8EF",
+  "background": "#F3DCCE",
   "shapes": [
     {
-      "path": "M256 173 C222 147 184 157 164 185 C135 224 139 295 164 334 C183 363 218 371 256 348 C294 371 329 363 348 334 C373 295 377 224 348 185 C328 157 290 147 256 173 Z",
-      "fill": "#E88D49",
+      "path": "M256 181 C229 159 190 168 175 193 C139 190 118 223 126 257 C108 291 129 333 161 342 C183 370 221 370 246 351 C270 370 309 370 331 342 C363 333 384 291 366 257 C374 223 353 190 317 193 C302 168 283 159 256 181 Z",
+      "fill": "#E78636",
       "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "strokeWidth": 4,
       "strokeVisible": true,
       "opacity": 0.98,
       "fillGradient": [
-        "#EDA46D",
-        "#CC7D42"
+        "#F6B44F",
+        "#D3652A"
       ]
     },
     {
-      "path": "M249 173 C242 145 247 124 259 116 C271 130 270 150 264 175 Z",
-      "fill": "#65944D",
+      "path": "M256 182 C245 159 251 137 266 118 C283 139 280 164 269 184 Z",
+      "fill": "#547C42",
       "stroke": "#49372F",
-      "strokeWidth": 5.0,
-      "strokeVisible": true,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#84A971",
-        "#5B8345"
-      ]
-    },
-    {
-      "path": "M256 174 C232 217 231 292 256 349 M256 174 C281 217 281 292 256 349 M214 184 C195 230 199 298 222 347 M298 184 C317 230 313 298 290 347",
-      "fill": null,
-      "stroke": "#D77E3E",
-      "strokeWidth": 5.0,
+      "strokeWidth": 4,
       "strokeVisible": true,
       "opacity": 0.98
     },
     {
-      "path": "M230 252 L240 257 M272 257 L282 252",
+      "path": "M256 185 C219 201 207 304 246 353 M256 185 C293 201 305 304 266 353 M256 185 C177 208 171 313 230 359 M256 185 C335 208 341 313 282 359",
       "fill": null,
-      "stroke": "#FFF1CF",
-      "strokeWidth": 5.0,
+      "stroke": "#B85A2D",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M157 224 Q174 208 190 211 M322 211 Q340 208 355 224",
+      "fill": null,
+      "stroke": "#FFC16B",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M146 288 Q157 318 178 326 M366 288 Q355 318 334 326",
+      "fill": null,
+      "stroke": "#C55C2B",
+      "strokeWidth": 3,
       "strokeVisible": true,
       "opacity": 0.98
     }

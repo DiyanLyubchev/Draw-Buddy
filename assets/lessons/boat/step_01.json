@@ -7,31 +7,15 @@
   "background": "#FFF8EF",
   "shapes": [
     {
-      "path": "M 42 429 Q 116 415 184 429 T 326 429 T 470 429",
-      "fill": null,
-      "stroke": "#72BEC7",
-      "strokeWidth": 5,
-      "strokeVisible": true,
-      "opacity": 0.8
-    },
-    {
-      "path": "M 64 446 Q 138 432 210 446 T 354 446 T 470 446",
-      "fill": null,
-      "stroke": "#A4D9DA",
-      "strokeWidth": 4,
-      "strokeVisible": true,
-      "opacity": 0.8
-    },
-    {
-      "path": "M115 302 H397 L365 368 Q256 410 147 368 Z",
-      "fill": "#57B3C5",
+      "path": "M 88 296 H423 L381 365 Q366 387 336 390 H166 Q137 385 122 364 Z",
+      "fill": "#D26C4C",
       "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "strokeWidth": 4,
       "strokeVisible": true,
       "opacity": 0.98,
       "fillGradient": [
-        "#79C2D1",
-        "#4F9DAC"
+        "#E98A66",
+        "#B55340"
       ]
     }
   ]

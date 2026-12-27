@@ -4,30 +4,18 @@
     "width": 512.0,
     "height": 512.0
   },
-  "background": "#FFF8EF",
+  "background": "#F3DCCE",
   "shapes": [
     {
-      "path": "M 144 420 C 144 412.2680135 194.14410800000002 406 256 406 C 317.855892 406 368 412.2680135 368 420 C 368 427.7319865 317.855892 434 256 434 C 194.14410800000002 434 144 427.7319865 144 420 Z",
-      "fill": "#7B634C",
-      "stroke": null,
-      "strokeWidth": 0,
-      "strokeVisible": false,
-      "opacity": 0.12,
-      "fillGradient": [
-        "#9C8A79",
-        "#604D3B"
-      ]
-    },
-    {
-      "path": "M209 145 C230 126 282 126 303 145 C326 220 326 315 286 370 C271 389 241 389 226 370 C186 315 186 220 209 145 Z",
-      "fill": "#E7C44E",
+      "path": "M205 148 C180 171 171 211 174 266 C177 327 207 371 256 379 C305 371 335 327 338 266 C341 211 332 171 307 148 Z",
+      "fill": "#F3C746",
       "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "strokeWidth": 4,
       "strokeVisible": true,
       "opacity": 0.98,
       "fillGradient": [
-        "#ECD071",
-        "#CBAC46"
+        "#FFE275",
+        "#DCA82F"
       ]
     }
   ]

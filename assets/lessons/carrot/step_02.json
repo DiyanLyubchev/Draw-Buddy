@@ -4,55 +4,27 @@
     "width": 512.0,
     "height": 512.0
   },
-  "background": "#FFF8EF",
+  "background": "#F3DCCE",
   "shapes": [
     {
-      "path": "M209 183 C238 193 274 193 303 183 C293 257 279 335 256 400 C233 335 219 257 209 183 Z",
-      "fill": "#ED984A",
+      "path": "M 204 192 C226 173 280 173 306 193 C299 249 278 335 254 412 C249 428 236 428 231 412 C207 335 187 249 181 203 Z",
+      "fill": "#E77D2E",
       "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "strokeWidth": 4,
       "strokeVisible": true,
       "opacity": 0.98,
       "fillGradient": [
-        "#F1AD6E",
-        "#D08643"
+        "#FFB24A",
+        "#D55E28"
       ]
     },
     {
-      "path": "M247 194 C218 159 205 133 216 111 C238 126 250 151 254 187 Z",
-      "fill": "#73A95D",
+      "path": "M235 192 C215 166 203 139 207 111 C230 120 244 142 251 169 C248 138 255 108 276 86 C286 117 278 147 264 172 C283 151 305 137 329 139 C316 166 293 185 270 197 Z",
+      "fill": "#4D9A56",
       "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "strokeWidth": 4,
       "strokeVisible": true,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#8FBA7D",
-        "#679553"
-      ]
-    },
-    {
-      "path": "M256 190 C254 146 270 111 294 102 C299 134 283 167 263 194 Z",
-      "fill": "#82B86B",
-      "stroke": "#49372F",
-      "strokeWidth": 5.0,
-      "strokeVisible": true,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#9BC689",
-        "#74A25F"
-      ]
-    },
-    {
-      "path": "M258 190 C284 159 310 149 329 160 C313 182 286 196 258 202 Z",
-      "fill": "#639B55",
-      "stroke": "#49372F",
-      "strokeWidth": 5.0,
-      "strokeVisible": true,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#82AF77",
-        "#59894C"
-      ]
+      "opacity": 0.98
     }
   ]
 }

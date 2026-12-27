@@ -4,101 +4,109 @@
     "width": 512.0,
     "height": 512.0
   },
-  "background": "#F3DCCE",
+  "background": "#F3EEE8",
   "shapes": [
     {
-      "path": "M 133 424 C 133 414 188 406 256 406 C 324 406 379 414 379 424 C 379 434 324 442 256 442 C 188 442 133 434 133 424 Z",
-      "fill": "#927963",
-      "stroke": null,
-      "strokeWidth": 0,
-      "strokeVisible": false,
-      "opacity": 0.14,
-      "fillGradient": [
-        "#B09B86",
-        "#745F49"
-      ]
-    },
-    {
-      "path": "M 48 443 Q 256 452 464 443",
-      "fill": null,
-      "stroke": "#94A776",
-      "strokeWidth": 3,
-      "strokeVisible": true,
-      "opacity": 0.65
-    },
-    {
-      "path": "M 169 174 C 169 126 207 89 256 89 C 305 89 343 126 343 174 C 343 219 312 254 256 263 C 200 254 169 219 169 174 Z",
-      "fill": "#B9B7B1",
-      "stroke": null,
-      "strokeWidth": 0,
-      "strokeVisible": false,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#D2D0CA",
-        "#A19E98"
-      ]
-    },
-    {
-      "path": "M 171 174 C 171 128 208 92 256 92 C 304 92 341 128 341 174 C 341 213 316 242 285 253 M 227 253 C 196 242 171 213 171 174",
-      "fill": null,
-      "stroke": "#493F38",
-      "strokeWidth": 5,
+      "path": "M 225 307 C218 342 219 382 223 408 Q226 423 241 423 Q256 422 258 408 L261 331 Z",
+      "fill": "#AEBBC6",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
       "strokeVisible": true,
       "opacity": 1
     },
     {
-      "path": "M 247 198 C 263 200 276 213 280 229 C 284 247 273 263 270 278 C 267 294 280 307 297 308 C 311 309 319 301 315 292 C 328 294 333 307 325 318 C 314 334 290 334 273 325 C 251 314 240 295 242 274 C 244 254 252 239 252 224 C 252 213 248 205 239 200 Z",
-      "fill": "#AAA7A1",
-      "stroke": "#493F38",
-      "strokeWidth": 5,
+      "path": "M 282 322 C278 357 280 394 284 412 Q287 426 302 425 Q317 424 318 410 L318 340 Z",
+      "fill": "#AEBBC6",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
       "strokeVisible": true,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#C8C5BF",
-        "#96938D"
-      ]
+      "opacity": 1
     },
     {
-      "path": "M 179 160 C 151 111 108 88 80 108 C 52 128 64 178 77 217 C 90 256 121 270 149 250 C 170 235 180 202 184 176 Z",
-      "fill": "#B5B2AC",
-      "stroke": "#493F38",
-      "strokeWidth": 5,
+      "path": "M 354 322 C351 357 352 394 356 412 Q359 426 374 425 Q389 423 390 409 L389 337 Z",
+      "fill": "#AEBBC6",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
       "strokeVisible": true,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#C8C5BF",
-        "#98958F"
-      ]
+      "opacity": 1
     },
     {
-      "path": "M 333 160 C 361 111 404 88 432 108 C 460 128 448 178 435 217 C 422 256 391 270 363 250 C 342 235 332 202 328 176 Z",
-      "fill": "#B5B2AC",
-      "stroke": "#493F38",
-      "strokeWidth": 5,
+      "path": "M 412 309 C414 347 412 388 416 408 Q419 423 434 422 Q449 420 449 406 L446 324 Z",
+      "fill": "#AEBBC6",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
       "strokeVisible": true,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#C8C5BF",
-        "#98958F"
-      ]
+      "opacity": 1
     },
     {
-      "path": "M 190 230 C 204 205 229 193 256 193 C 283 193 308 205 322 230 C 336 264 338 326 331 374 C 326 411 308 432 284 428 L 256 404 L 228 428 C 204 432 186 411 181 374 C 174 326 176 264 190 230 Z",
-      "fill": "#B4B1AB",
+      "path": "M 201 247 C216 207 270 186 338 190 C405 193 451 227 460 273 C468 318 440 351 391 364 L267 364 C220 359 188 311 201 247 Z",
+      "fill": "#B9C6D0",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 1
+    },
+    {
+      "path": "M 190 185 C177 147 188 110 216 91 C248 69 291 86 305 120 C318 151 308 193 286 218 C265 241 229 246 206 226 Z",
+      "fill": "#C5D1D8",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 1
+    },
+    {
+      "path": "M 204 177 C192 151 201 122 222 108 C244 96 270 109 279 131 C288 154 281 183 263 200 C245 215 218 207 204 177 Z",
+      "fill": "#E4EAED",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 1
+    },
+    {
+      "path": "M 114 185 C135 145 179 134 214 154 C236 168 244 197 231 225 C219 255 185 275 151 268 C119 262 100 221 114 185 Z",
+      "fill": "#B9C6D0",
+      "stroke": "#40565A",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 1
+    },
+    {
+      "path": "M 130 204 C130 188 142 177 155 181 C168 185 171 201 163 212 C153 224 136 219 130 204 Z",
+      "fill": "#263137",
+      "stroke": 2.5,
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 1
+    },
+    {
+      "path": "M 135 190 C136 186 141 186 143 190 C144 194 139 196 136 193 Z",
+      "fill": "#FFFFFF",
       "stroke": null,
-      "strokeWidth": 0,
+      "strokeWidth": 1,
       "strokeVisible": false,
-      "opacity": 0.98,
-      "fillGradient": [
-        "#D0CDC7",
-        "#9D9A94"
-      ]
+      "opacity": 1
     },
     {
-      "path": "M 192 230 C 180 260 176 323 181 374 C 186 410 204 432 228 428 L 256 404 L 284 428 C 308 432 326 410 331 374 C 336 323 332 260 320 230",
-      "fill": null,
-      "stroke": "#493F38",
-      "strokeWidth": 5,
+      "path": "M 119 229 C105 251 99 278 101 305 C103 336 119 358 139 359 C155 359 163 344 157 329 C151 312 139 302 139 286 C139 270 150 258 160 249 L148 237 C137 241 128 247 122 257",
+      "fill": "#B9C6D0",
+      "stroke": "#40565A",
+      "strokeWidth": 4.5,
+      "strokeVisible": true,
+      "opacity": 1
+    },
+    {
+      "path": "M 149 265 C140 261 130 268 131 279 C133 292 147 301 159 296 C170 291 169 278 160 270 Z",
+      "fill": "#FFF2D0",
+      "stroke": 3.2,
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 1
+    },
+    {
+      "path": "M 100 281 Q89 278 80 282 M 101 293 Q89 293 82 299",
+      "fill": "none",
+      "stroke": "#40565A",
+      "strokeWidth": 2.2,
       "strokeVisible": true,
       "opacity": 1
     }

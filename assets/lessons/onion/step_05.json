@@ -1,102 +1,58 @@
 {
-    "schemaVersion":  1,
-    "viewBox":  {
-                    "width":  512.0,
-                    "height":  512.0
-                },
-    "background":  "#FFF8EF",
-    "shapes":  [
-                   {
-                       "path":  "M256 142 C224 167 181 176 165 222 C144 281 171 350 222 375 C243 386 269 386 290 375 C341 350 368 281 347 222 C331 176 288 167 256 142 Z",
-                       "fill":  "#D7B68A",
-                       "stroke":  "#49372F",
-                       "strokeWidth":  5.0,
-                       "strokeVisible":  true,
-                       "opacity":  0.98,
-                       "fillGradient":  [
-                                            "#DFC5A1",
-                                            "#BDA07A"
-                                        ]
-                   },
-                   {
-                       "path":  "M256 142 C243 109 251 91 256 82 C261 91 269 109 256 142 Z",
-                       "fill":  "#709C54",
-                       "stroke":  "#49372F",
-                       "strokeWidth":  5.0,
-                       "strokeVisible":  true,
-                       "opacity":  0.98,
-                       "fillGradient":  [
-                                            "#8DB076",
-                                            "#658A4B"
-                                        ]
-                   },
-                   {
-                       "path":  "M256 151 C231 117 209 111 195 115 M256 151 C282 116 303 111 318 116",
-                       "fill":  null,
-                       "stroke":  "#709C54",
-                       "strokeWidth":  7.0,
-                       "strokeVisible":  true,
-                       "opacity":  0.98
-                   },
-                   {
-                       "path":  "M201 238 C186 279 198 320 222 338 M311 238 C326 279 314 320 290 338",
-                       "fill":  null,
-                       "stroke":  "#EBD2A7",
-                       "strokeWidth":  6.0,
-                       "strokeVisible":  true,
-                       "opacity":  0.98
-                   },
-                   {
-                       "path":  "M226 350 Q256 369 286 350",
-                       "fill":  null,
-                       "stroke":  "#C69D77",
-                       "strokeWidth":  4.0,
-                       "strokeVisible":  true,
-                       "opacity":  0.98
-                   },
-                   {
-                       "path":  "M256 181 V191",
-                       "fill":  null,
-                       "stroke":  "#699052",
-                       "strokeWidth":  4.0,
-                       "strokeVisible":  true,
-                       "opacity":  0.98
-                   },
-                   {
-                       "path":  "M 205 242 Q 187 268 202 297 M 305 242 Q 322 268 307 297",
-                       "fill":  null,
-                       "stroke":  "#D8E6C7",
-                       "strokeWidth":  4,
-                       "strokeVisible":  true,
-                       "opacity":  0.8
-                   },
-                   {
-                       "path":  "M 180 250 Q 256 312 332 250 M 188 291 Q 256 345 324 291 M 208 337 Q 256 368 304 337",
-                       "fill":  null,
-                       "stroke":  "#B99772",
-                       "strokeWidth":  3,
-                       "strokeVisible":  true,
-                       "opacity":  0.68
-                   },
-                   {
-                       "path":  "M 220 194 Q 256 165 292 194",
-                       "fill":  null,
-                       "stroke":  "#E9D3B4",
-                       "strokeWidth":  4,
-                       "strokeVisible":  true,
-                       "opacity":  0.7
-                   },
-                   {
-                       "path":  "M 144 420 C 144 412.2680135 194.14410800000002 406 256 406 C 317.855892 406 368 412.2680135 368 420 C 368 427.7319865 317.855892 434 256 434 C 194.14410800000002 434 144 427.7319865 144 420 Z",
-                       "fill":  "#7B634C",
-                       "stroke":  null,
-                       "strokeWidth":  0,
-                       "strokeVisible":  false,
-                       "opacity":  0.12,
-                       "fillGradient":  [
-                                            "#9C8A79",
-                                            "#604D3B"
-                                        ]
-                   }
-               ]
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#F3DCCE",
+  "shapes": [
+    {
+      "path": "M256 165 C220 207 169 222 164 287 C159 353 203 392 256 392 C309 392 353 353 348 287 C343 222 292 207 256 165 Z",
+      "fill": "#C38AC3",
+      "stroke": "#49372F",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M256 170 C239 140 244 116 256 91 C269 117 270 142 256 170 Z M251 168 C219 144 202 126 204 101 C231 117 247 143 256 170 Z M262 168 C291 142 313 126 316 102 C286 117 267 143 256 170 Z",
+      "fill": "#639455",
+      "stroke": "#49372F",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M223 225 Q191 280 219 353 M256 205 Q236 278 256 375 M289 225 Q321 280 293 353",
+      "fill": null,
+      "stroke": "#985F9A",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M203 278 Q215 267 228 264 M284 264 Q299 269 309 282",
+      "fill": null,
+      "stroke": "#F2CDE9",
+      "strokeWidth": 4,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M241 383 Q256 391 271 383",
+      "fill": null,
+      "stroke": "#87578B",
+      "strokeWidth": 3,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M 136 440 C 136 432 376 432 376 440 C 376 448 136 448 136 440 Z",
+      "fill": "#57483D",
+      "stroke": null,
+      "strokeWidth": 0,
+      "strokeVisible": false,
+      "opacity": 0.11
+    }
+  ]
 }

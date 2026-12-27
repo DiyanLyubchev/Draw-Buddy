@@ -59,14 +59,6 @@
       "opacity": 0.98
     },
     {
-      "path": "M222 274 Q256 297 290 274",
-      "fill": null,
-      "stroke": "#E78E41",
-      "strokeWidth": 5.0,
-      "strokeVisible": true,
-      "opacity": 0.98
-    },
-    {
       "path": "M256 215 V251",
       "fill": null,
       "stroke": "#E78E41",

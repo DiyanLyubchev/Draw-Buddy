@@ -4,39 +4,63 @@
     "width": 512.0,
     "height": 512.0
   },
-  "background": "#F3DCCE",
+  "background": "#F3F4F4",
   "shapes": [
     {
-      "path": "M137 273 C137 182.83999999999997 189.36 112 256 112 C322.64 112 375 182.83999999999997 375 273 C375 363.16 322.64 434 256 434 C189.36 434 137 363.16 137 273 Z",
-      "fill": "#343A40",
-      "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "path": "M 256 105 C 186 105 145 158 145 246 L145 340 C145 395 186 431 256 432 C326 431 367 395 367 340 L367 246 C367 158 326 105 256 105 Z",
+      "fill": "#32383D",
+      "stroke": "#302B29",
+      "strokeWidth": 4,
       "strokeVisible": true,
-      "opacity": 0.98,
+      "opacity": 1,
       "fillGradient": [
-        "#5D6166",
-        "#31353A"
+        "#454C52",
+        "#252A2E"
       ]
     },
     {
-      "path": "M193 247 C196 190 223 160 256 160 C289 160 316 190 319 247 L313 354 C300 390 281 405 256 405 C231 405 212 390 199 354 Z",
-      "fill": "#FFF8EF",
-      "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "path": "M 160 219 C132 198 108 208 101 235 C94 264 108 301 139 320 L158 306 Z",
+      "fill": "#32383D",
+      "stroke": "#302B29",
+      "strokeWidth": 3.4,
       "strokeVisible": true,
-      "opacity": 0.98
+      "opacity": 1,
+      "fillGradient": [
+        "#42494F",
+        "#282D31"
+      ]
     },
     {
-      "path": "M153 226 C118 201 91 225 95 269 C98 311 120 341 164 361 L180 281 Z M359 226 C394 201 421 225 417 269 C414 311 392 341 348 361 L332 281 Z",
-      "fill": "#42484E",
-      "stroke": "#49372F",
-      "strokeWidth": 5.0,
+      "path": "M 352 219 C380 198 404 208 411 235 C418 264 404 301 373 320 L354 306 Z",
+      "fill": "#32383D",
+      "stroke": "#302B29",
+      "strokeWidth": 3.4,
       "strokeVisible": true,
-      "opacity": 0.98,
+      "opacity": 1,
       "fillGradient": [
-        "#686D71",
-        "#3D4146"
+        "#42494F",
+        "#282D31"
       ]
+    },
+    {
+      "path": "M 204 205 C214 186 233 176 256 176 C279 176 298 186 308 205 C324 235 326 311 315 360 C305 394 284 410 256 411 C228 410 207 394 197 360 C186 311 188 235 204 205 Z",
+      "fill": "#FFF8EA",
+      "stroke": null,
+      "strokeWidth": 0,
+      "strokeVisible": false,
+      "opacity": 1,
+      "fillGradient": [
+        "#FFFDF5",
+        "#E9E5DD"
+      ]
+    },
+    {
+      "path": "M 204 205 C214 186 233 176 256 176 C279 176 298 186 308 205",
+      "fill": null,
+      "stroke": "#D9D5CE",
+      "strokeWidth": 2.2,
+      "strokeVisible": true,
+      "opacity": 1
     }
   ]
 }

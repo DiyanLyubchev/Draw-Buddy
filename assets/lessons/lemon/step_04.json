@@ -47,12 +47,12 @@
       "opacity": 0.98
     },
     {
-      "path": "M221 285 Q256 305 291 285",
+      "path": "M 326 274 Q 340 260 349 241",
       "fill": null,
-      "stroke": "#DDAF45",
-      "strokeWidth": 5.0,
+      "stroke": "#C3A93E",
+      "strokeWidth": 3,
       "strokeVisible": true,
-      "opacity": 0.98
+      "opacity": 0.9
     }
   ]
 }
