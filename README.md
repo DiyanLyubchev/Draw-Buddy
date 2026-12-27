@@ -1,6 +1,6 @@
 # Draw Buddy
 
-A tablet-friendly drawing lesson app for children. It contains local SVG lessons, guided tracing animation, and a simple offline experience.
+A tablet-friendly drawing lesson app for children. It contains local JSON vector lessons, guided tracing animation, and a simple offline experience.
 
 ## Run locally
 
@@ -22,5 +22,5 @@ flutter run -d chrome
 ## Notes
 
 - Works without internet access.
-- Keeps each final preview and its cumulative drawing steps under `assets/lessons/<name>/`.
+- Stores each final preview and its cumulative, ordered drawing steps as JSON under `assets/lessons/<name>/`.
 - Designed for tablet-sized screens and child-friendly interaction.

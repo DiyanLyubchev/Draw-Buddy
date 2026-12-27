@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M 82 431 C 82 423.82029825 159.9024535 418 256 418 C 352.0975465 418 430 423.82029825 430 431 C 430 438.17970175 352.0975465 444 256 444 C 159.9024535 444 82 438.17970175 82 431 Z",
+      "fill": "#D9C6A7",
+      "stroke": null,
+      "strokeWidth": 0,
+      "strokeVisible": false,
+      "opacity": 0.18,
+      "fillGradient": [
+        "#E2D4BD",
+        "#A99A82"
+      ]
+    },
+    {
+      "path": "M 58 451 Q 256 458 454 451",
+      "fill": null,
+      "stroke": "#91A777",
+      "strokeWidth": 3,
+      "strokeVisible": true,
+      "opacity": 0.65
+    },
+    {
+      "path": "M103 232 L256 121 L409 232 V399 H103 Z",
+      "fill": "#DDA080",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#E4B399",
+        "#C28D71"
+      ]
+    }
+  ]
+}

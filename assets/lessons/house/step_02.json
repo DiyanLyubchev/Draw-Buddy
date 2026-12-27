@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M91 224 L256 91 L421 224 V402 Q421 420 402 420 H110 Q91 420 91 402 Z",
+      "fill": "#F0C56B",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#F3D189",
+        "#D3AD5F"
+      ]
+    },
+    {
+      "path": "M75 231 L256 80 L437 231 L415 250 L256 118 L97 250 Z",
+      "fill": "#C96E57",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#D48B79",
+        "#B1624E"
+      ]
+    },
+    {
+      "path": "M335 148 V99 H374 V180",
+      "fill": "#A96D54",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#BA8A76",
+        "#96614B"
+      ]
+    }
+  ]
+}

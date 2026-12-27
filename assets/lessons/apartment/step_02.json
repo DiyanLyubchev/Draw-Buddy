@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M132 130 H380 V414 H132 Z",
+      "fill": "#C99D8B",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#D4B1A2",
+        "#B18A7B"
+      ]
+    },
+    {
+      "path": "M180 130 V85 H332 V130 Z",
+      "fill": "#D89E6A",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#E0B188",
+        "#BE8B5E"
+      ]
+    }
+  ]
+}

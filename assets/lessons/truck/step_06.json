@@ -1,0 +1,182 @@
+{
+    "schemaVersion":  1,
+    "viewBox":  {
+                    "width":  512.0,
+                    "height":  512.0
+                },
+    "background":  "#FFF8EF",
+    "shapes":  [
+                   {
+                       "path":  "M86 247 H276 V337 H86 Z M276 277 H349 L397 317 V337 H276 Z",
+                       "fill":  "#E58A70",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  5.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#EAA18D",
+                                            "#C97A63"
+                                        ]
+                   },
+                   {
+                       "path":  "M122 346 C122 321.36 141.36 302 166 302 C190.64 302 210 321.36 210 346 C210 370.64 190.64 390 166 390 C141.36 390 122 370.64 122 346 Z",
+                       "fill":  "#4D4946",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  4.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#716D6B",
+                                            "#46423F"
+                                        ]
+                   },
+                   {
+                       "path":  "M145 346 C145 334.24 154.24 325 166 325 C177.76 325 187 334.24 187 346 C187 357.76 177.76 367 166 367 C154.24 367 145 357.76 145 346 Z",
+                       "fill":  "#D8D1C4",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  4.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#E0DAD0",
+                                            "#BEB7AC"
+                                        ]
+                   },
+                   {
+                       "path":  "M306 346 C306 321.36 325.36 302 350 302 C374.64 302 394 321.36 394 346 C394 370.64 374.64 390 350 390 C325.36 390 306 370.64 306 346 Z",
+                       "fill":  "#4D4946",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  4.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#716D6B",
+                                            "#46423F"
+                                        ]
+                   },
+                   {
+                       "path":  "M329 346 C329 334.24 338.24 325 350 325 C361.76 325 371 334.24 371 346 C371 357.76 361.76 367 350 367 C338.24 367 329 357.76 329 346 Z",
+                       "fill":  "#D8D1C4",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  4.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#E0DAD0",
+                                            "#BEB7AC"
+                                        ]
+                   },
+                   {
+                       "path":  "M299 291 H341 L371 317 H299 Z",
+                       "fill":  "#D7EDF2",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  5.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#DFF1F5",
+                                            "#BDCFD3"
+                                        ]
+                   },
+                   {
+                       "path":  "M224 258 V214 M224 214 H188",
+                       "fill":  null,
+                       "stroke":  "#FFF1D4",
+                       "strokeWidth":  5.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98
+                   },
+                   {
+                       "path":  "M104 263 H258 M120 277 H247 M299 303 H341",
+                       "fill":  null,
+                       "stroke":  "#F1D197",
+                       "strokeWidth":  5.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98
+                   },
+                   {
+                       "path":  "M111 365 H218 M300 365 H392",
+                       "fill":  null,
+                       "stroke":  "#8F9CA0",
+                       "strokeWidth":  4.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98
+                   },
+                   {
+                       "path":  "M101 257 H271 V268 H101 Z",
+                       "fill":  "#F2D18B",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  5.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#F5DAA2",
+                                            "#D4B77B"
+                                        ]
+                   },
+                   {
+                       "path":  "M315 329 H350",
+                       "fill":  null,
+                       "stroke":  "#FFF2D7",
+                       "strokeWidth":  5.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98
+                   },
+                   {
+                       "path":  "M380 324 C380 320.08 383.08 317 387 317 C390.92 317 394 320.08 394 324 C394 327.92 390.92 331 387 331 C383.08 331 380 327.92 380 324 Z",
+                       "fill":  "#F4D16D",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  4.0,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#F6DA8A",
+                                            "#D6B761"
+                                        ]
+                   },
+                   {
+                       "path":  "M 116 228 V 300 M 140 228 V 300 M 164 228 V 300 M 188 228 V 300 M 212 228 V 300",
+                       "fill":  null,
+                       "stroke":  "#E8B96E",
+                       "strokeWidth":  3,
+                       "strokeVisible":  true,
+                       "opacity":  0.72
+                   },
+                   {
+                       "path":  "M 351 272 H 370",
+                       "fill":  null,
+                       "stroke":  "#FFF1D1",
+                       "strokeWidth":  4,
+                       "strokeVisible":  true,
+                       "opacity":  1
+                   },
+                   {
+                       "path":  "M 91 414 C 91 406.2680135 164.87301625 400 256 400 C 347.12698375 400 421 406.2680135 421 414 C 421 421.7319865 347.12698375 428 256 428 C 164.87301625 428 91 421.7319865 91 414 Z",
+                       "fill":  "#5A5149",
+                       "stroke":  null,
+                       "strokeWidth":  0,
+                       "strokeVisible":  false,
+                       "opacity":  0.14,
+                       "fillGradient":  [
+                                            "#837C76",
+                                            "#463F39"
+                                        ]
+                   },
+                   {
+                       "path":  "M 36 441 H 476",
+                       "fill":  null,
+                       "stroke":  "#A9A298",
+                       "strokeWidth":  4,
+                       "strokeVisible":  true,
+                       "opacity":  0.64
+                   },
+                   {
+                       "path":  "M 70 441 H 128 M 204 441 H 262 M 338 441 H 396",
+                       "fill":  null,
+                       "stroke":  "#FFF8E6",
+                       "strokeWidth":  4,
+                       "strokeVisible":  true,
+                       "opacity":  0.8
+                   }
+               ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M89 185 H160 V125 H225 V180 H287 V125 H352 V185 H423 V414 H89 Z",
+      "fill": "#B69BD0",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#C5AFD9",
+        "#A189B6"
+      ]
+    },
+    {
+      "path": "M89 185 L124 120 L160 185 Z M352 185 L388 120 L423 185 Z",
+      "fill": "#D4B5E4",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#DDC4E9",
+        "#BB9FC7"
+      ]
+    }
+  ]
+}

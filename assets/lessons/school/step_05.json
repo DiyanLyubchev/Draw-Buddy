@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M76 230 L256 101 L436 230 V395 H76 Z",
+      "fill": "#79B2D1",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#94C1DA",
+        "#6C9CB7"
+      ]
+    },
+    {
+      "path": "M151 230 H219 V290 H151 Z M293 230 H361 V290 H293 Z",
+      "fill": "#B9DFE8",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#C7E5ED",
+        "#A3C3CB"
+      ]
+    },
+    {
+      "path": "M226 414 V302 H286 V414 Z",
+      "fill": "#8B6452",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#A28375",
+        "#7C594A"
+      ]
+    },
+    {
+      "path": "M121 205 L256 95 L391 205",
+      "fill": null,
+      "stroke": "#F5E3B4",
+      "strokeWidth": 8.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M176 329 H210 M302 329 H336",
+      "fill": null,
+      "stroke": "#86B982",
+      "strokeWidth": 6.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M234 168 C234 155.68 243.68 146 256 146 C268.32 146 278 155.68 278 168 C278 180.32 268.32 190 256 190 C243.68 190 234 180.32 234 168 Z",
+      "fill": "#F2D071",
+      "stroke": "#49372F",
+      "strokeWidth": 4.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#F5D98D",
+        "#D4B664"
+      ]
+    },
+    {
+      "path": "M256 145 V191 M233 168 H279",
+      "fill": null,
+      "stroke": "#FFF5D7",
+      "strokeWidth": 4.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M70 414 H442",
+      "fill": null,
+      "stroke": "#6B9B66",
+      "strokeWidth": 8.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M145 425 H367",
+      "fill": null,
+      "stroke": "#E0C28D",
+      "strokeWidth": 4.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M385 394 C385 391.2 387.2 389 390 389 C392.8 389 395 391.2 395 394 C395 396.8 392.8 399 390 399 C387.2 399 385 396.8 385 394 Z",
+      "fill": "#F2CE69",
+      "stroke": "#49372F",
+      "strokeWidth": 4.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#F5D887",
+        "#D4B55D"
+      ]
+    }
+  ]
+}

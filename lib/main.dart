@@ -1,10 +1,8 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:drawapp/io_asset_loader.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:xml/xml.dart';
 
 String normalizeAssetPath(String raw) {
   return raw;
@@ -69,9 +67,12 @@ DrawingLesson _winterLesson({
   title: title,
   emoji: emoji,
   accent: accent,
-  finalPreviewAsset: 'assets/lessons/$slug/final_preview.svg',
-  stepAssets: List.generate(steps.length, (index) =>
-    'assets/lessons/$slug/step_${(index + 1).toString().padLeft(2, '0')}.svg'),
+  finalPreviewAsset: 'assets/lessons/$slug/final_preview.json',
+  stepAssets: List.generate(
+    steps.length,
+    (index) =>
+        'assets/lessons/$slug/step_${(index + 1).toString().padLeft(2, '0')}.json',
+  ),
   prompt: '\u041d\u0430\u0440\u0438\u0441\u0443\u0432\u0430\u0439 $title.',
   voiceText: '\u041f\u0440\u043e\u0441\u043b\u0435\u0434\u0432\u0430\u0439 \u0441\u0442\u044a\u043f\u043a\u0438\u0442\u0435 \u0435\u0434\u043d\u0430 \u0441\u043b\u0435\u0434 \u0434\u0440\u0443\u0433\u0430.',
   steps: steps,
@@ -85,18 +86,18 @@ final List<DrawingLesson> lessons = [
     emoji: '🐱',
     accent: const Color(0xFFFFD166),
 
-    finalPreviewAsset: 'assets/lessons/cat/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/cat/final_preview.json',
     stepAssets: [
-      'assets/lessons/cat/step_01.svg',
-      'assets/lessons/cat/step_02.svg',
-      'assets/lessons/cat/step_03.svg',
-      'assets/lessons/cat/step_04.svg',
-      'assets/lessons/cat/step_05.svg',
-      'assets/lessons/cat/step_06.svg',
+      'assets/lessons/cat/step_01.json',
+      'assets/lessons/cat/step_02.json',
+      'assets/lessons/cat/step_03.json',
+      'assets/lessons/cat/step_04.json',
+      'assets/lessons/cat/step_05.json',
+      'assets/lessons/cat/step_06.json',
     ],
-    prompt: 'Нарисувай котка: кръгло тяло, две уши, очи, мустаци и дълга опашка.',
-    voiceText:
-        'Първо начертавай голям кръг. После добави две уши, две очи и мустаци. Накрая нарисувай опашката и ушите са остри.',
+    prompt:
+        'Нарисувай котка: кръгло тяло, две уши, очи, мустаци и дълга опашка.',
+    voiceText: 'Първо начертавай голям кръг. После добави две уши, две очи и мустаци. Накрая нарисувай опашката и ушите са остри.',
     steps: [
       'Нарисувай голям кръг.',
       'Добави две уши и две очи.',
@@ -110,15 +111,15 @@ final List<DrawingLesson> lessons = [
     emoji: '🐶',
     accent: const Color(0xFF7CC6FE),
 
-    finalPreviewAsset: 'assets/lessons/dog/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/dog/final_preview.json',
     stepAssets: [
-      'assets/lessons/dog/step_01.svg',
-      'assets/lessons/dog/step_02.svg',
-      'assets/lessons/dog/step_03.svg',
-      'assets/lessons/dog/step_04.svg',
-      'assets/lessons/dog/step_05.svg',
-      'assets/lessons/dog/step_06.svg',
-      'assets/lessons/dog/step_07.svg',
+      'assets/lessons/dog/step_01.json',
+      'assets/lessons/dog/step_02.json',
+      'assets/lessons/dog/step_03.json',
+      'assets/lessons/dog/step_04.json',
+      'assets/lessons/dog/step_05.json',
+      'assets/lessons/dog/step_06.json',
+      'assets/lessons/dog/step_07.json',
     ],
     prompt: 'Нарисувай куче с триъгълна глава, нос, уши и лапи.',
     voiceText: 'Създай една голяма глава, после ушите, носа и очите. След това добави лапи и опашка.',
@@ -135,16 +136,17 @@ final List<DrawingLesson> lessons = [
     emoji: '🦊',
     accent: const Color(0xFFFFA66B),
 
-    finalPreviewAsset: 'assets/lessons/fox/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/fox/final_preview.json',
     stepAssets: [
-      'assets/lessons/fox/step_01.svg',
-      'assets/lessons/fox/step_02.svg',
-      'assets/lessons/fox/step_03.svg',
-      'assets/lessons/fox/step_04.svg',
-      'assets/lessons/fox/step_05.svg',
-      'assets/lessons/fox/step_06.svg',
+      'assets/lessons/fox/step_01.json',
+      'assets/lessons/fox/step_02.json',
+      'assets/lessons/fox/step_03.json',
+      'assets/lessons/fox/step_04.json',
+      'assets/lessons/fox/step_05.json',
+      'assets/lessons/fox/step_06.json',
     ],
-    prompt: 'Нарисувай лисица: първо глава, после уши, очи, нос, тяло и опашка.',
+    prompt:
+        'Нарисувай лисица: първо глава, после уши, очи, нос, тяло и опашка.',
     voiceText: 'Първо начертавай главата. После оформяй ушите. След това добави очите, носа и муцуната. След това голямото тяло и най-накрая пухкавата опашка.',
     steps: [
       'Начертавай голямата глава.',
@@ -168,16 +170,16 @@ final List<DrawingLesson> lessons = [
     emoji: '🐰',
     accent: const Color(0xFFD9C2FF),
 
-    finalPreviewAsset: 'assets/lessons/bunny/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/bunny/final_preview.json',
     stepAssets: [
-      'assets/lessons/bunny/step_01.svg',
-      'assets/lessons/bunny/step_02.svg',
-      'assets/lessons/bunny/step_03.svg',
-      'assets/lessons/bunny/step_04.svg',
-      'assets/lessons/bunny/step_05.svg',
-      'assets/lessons/bunny/step_06.svg',
-      'assets/lessons/bunny/step_07.svg',
-      'assets/lessons/bunny/step_08.svg',
+      'assets/lessons/bunny/step_01.json',
+      'assets/lessons/bunny/step_02.json',
+      'assets/lessons/bunny/step_03.json',
+      'assets/lessons/bunny/step_04.json',
+      'assets/lessons/bunny/step_05.json',
+      'assets/lessons/bunny/step_06.json',
+      'assets/lessons/bunny/step_07.json',
+      'assets/lessons/bunny/step_08.json',
     ],
     prompt: 'Нарисувай заек с дълги уши, овално тяло и малък нос.',
     voiceText: 'Начертавай овално тяло. После направи два дълги уши. Добави малки очи, нос и лапички.',
@@ -194,16 +196,16 @@ final List<DrawingLesson> lessons = [
     emoji: '🐟',
     accent: const Color(0xFF7AE582),
 
-    finalPreviewAsset: 'assets/lessons/fish/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/fish/final_preview.json',
     stepAssets: [
-      'assets/lessons/fish/step_01.svg',
-      'assets/lessons/fish/step_02.svg',
-      'assets/lessons/fish/step_03.svg',
-      'assets/lessons/fish/step_04.svg',
-      'assets/lessons/fish/step_05.svg',
-      'assets/lessons/fish/step_06.svg',
-      'assets/lessons/fish/step_07.svg',
-      'assets/lessons/fish/step_08.svg',
+      'assets/lessons/fish/step_01.json',
+      'assets/lessons/fish/step_02.json',
+      'assets/lessons/fish/step_03.json',
+      'assets/lessons/fish/step_04.json',
+      'assets/lessons/fish/step_05.json',
+      'assets/lessons/fish/step_06.json',
+      'assets/lessons/fish/step_07.json',
+      'assets/lessons/fish/step_08.json',
     ],
     prompt: 'Нарисувай рибка с овално тяло, перки и опашка.',
     voiceText: 'Сложи яйцевидно тяло. Добави две перки нагоре и една голяма опашка. Дорисувай око и устни.',
@@ -220,16 +222,16 @@ final List<DrawingLesson> lessons = [
     emoji: '🐧',
     accent: const Color(0xFFB8C0FF),
 
-    finalPreviewAsset: 'assets/lessons/penguin/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/penguin/final_preview.json',
     stepAssets: [
-      'assets/lessons/penguin/step_01.svg',
-      'assets/lessons/penguin/step_02.svg',
-      'assets/lessons/penguin/step_03.svg',
-      'assets/lessons/penguin/step_04.svg',
-      'assets/lessons/penguin/step_05.svg',
-      'assets/lessons/penguin/step_06.svg',
-      'assets/lessons/penguin/step_07.svg',
-      'assets/lessons/penguin/step_08.svg',
+      'assets/lessons/penguin/step_01.json',
+      'assets/lessons/penguin/step_02.json',
+      'assets/lessons/penguin/step_03.json',
+      'assets/lessons/penguin/step_04.json',
+      'assets/lessons/penguin/step_05.json',
+      'assets/lessons/penguin/step_06.json',
+      'assets/lessons/penguin/step_07.json',
+      'assets/lessons/penguin/step_08.json',
     ],
     prompt: 'Нарисувай пингвин с бяло коремче, клюн и малки лапи.',
     voiceText: 'Направи черно тяло с бяло коремче. Добави малки очи, жълт клюн и две лапички.',
@@ -246,16 +248,16 @@ final List<DrawingLesson> lessons = [
     emoji: '🐘',
     accent: const Color(0xFFB0D7FF),
 
-    finalPreviewAsset: 'assets/lessons/elephant/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/elephant/final_preview.json',
     stepAssets: [
-      'assets/lessons/elephant/step_01.svg',
-      'assets/lessons/elephant/step_02.svg',
-      'assets/lessons/elephant/step_03.svg',
-      'assets/lessons/elephant/step_04.svg',
-      'assets/lessons/elephant/step_05.svg',
-      'assets/lessons/elephant/step_06.svg',
-      'assets/lessons/elephant/step_07.svg',
-      'assets/lessons/elephant/step_08.svg',
+      'assets/lessons/elephant/step_01.json',
+      'assets/lessons/elephant/step_02.json',
+      'assets/lessons/elephant/step_03.json',
+      'assets/lessons/elephant/step_04.json',
+      'assets/lessons/elephant/step_05.json',
+      'assets/lessons/elephant/step_06.json',
+      'assets/lessons/elephant/step_07.json',
+      'assets/lessons/elephant/step_08.json',
     ],
     prompt: 'Нарисувай слон с големи уши, хобот и малки очи.',
     voiceText: 'Начертавай кръгло тяло и огромни уши. После нарисувай хобота, очите и краката.',
@@ -272,14 +274,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🦋',
     accent: const Color(0xFFFFB4A2),
 
-    finalPreviewAsset: 'assets/lessons/butterfly/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/butterfly/final_preview.json',
     stepAssets: [
-      'assets/lessons/butterfly/step_01.svg',
-      'assets/lessons/butterfly/step_02.svg',
-      'assets/lessons/butterfly/step_03.svg',
-      'assets/lessons/butterfly/step_04.svg',
-      'assets/lessons/butterfly/step_05.svg',
-      'assets/lessons/butterfly/step_06.svg',
+      'assets/lessons/butterfly/step_01.json',
+      'assets/lessons/butterfly/step_02.json',
+      'assets/lessons/butterfly/step_03.json',
+      'assets/lessons/butterfly/step_04.json',
+      'assets/lessons/butterfly/step_05.json',
+      'assets/lessons/butterfly/step_06.json',
     ],
     prompt: 'Нарисувай пеперуда с две крила, тънко тяло и усмивка.',
     voiceText: 'Начертавай две симетрични крила. След това направи тънко тяло и антенки. Накрая добави малки точки върху крилата.',
@@ -296,14 +298,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🚗',
     accent: const Color(0xFF7AE582),
 
-    finalPreviewAsset: 'assets/lessons/car/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/car/final_preview.json',
     stepAssets: [
-      'assets/lessons/car/step_01.svg',
-      'assets/lessons/car/step_02.svg',
-      'assets/lessons/car/step_03.svg',
-      'assets/lessons/car/step_04.svg',
-      'assets/lessons/car/step_05.svg',
-      'assets/lessons/car/step_06.svg',
+      'assets/lessons/car/step_01.json',
+      'assets/lessons/car/step_02.json',
+      'assets/lessons/car/step_03.json',
+      'assets/lessons/car/step_04.json',
+      'assets/lessons/car/step_05.json',
+      'assets/lessons/car/step_06.json',
     ],
     prompt: 'Нарисувай кола с правоъгълно тяло, колела и фарове.',
     voiceText: 'Начертавай правоъгълно тяло. Добави две колела, прозорци и накрая фаровете.',
@@ -320,14 +322,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🚚',
     accent: const Color(0xFFFFD166),
 
-    finalPreviewAsset: 'assets/lessons/truck/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/truck/final_preview.json',
     stepAssets: [
-      'assets/lessons/truck/step_01.svg',
-      'assets/lessons/truck/step_02.svg',
-      'assets/lessons/truck/step_03.svg',
-      'assets/lessons/truck/step_04.svg',
-      'assets/lessons/truck/step_05.svg',
-      'assets/lessons/truck/step_06.svg',
+      'assets/lessons/truck/step_01.json',
+      'assets/lessons/truck/step_02.json',
+      'assets/lessons/truck/step_03.json',
+      'assets/lessons/truck/step_04.json',
+      'assets/lessons/truck/step_05.json',
+      'assets/lessons/truck/step_06.json',
     ],
     prompt: 'Нарисувай камион с голяма кабина, платформа и колела.',
     voiceText: 'Създай голяма кабина и дълга платформа. След това добави четири колела и светлини.',
@@ -344,14 +346,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🚐',
     accent: const Color(0xFF90E0EF),
 
-    finalPreviewAsset: 'assets/lessons/van/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/van/final_preview.json',
     stepAssets: [
-      'assets/lessons/van/step_01.svg',
-      'assets/lessons/van/step_02.svg',
-      'assets/lessons/van/step_03.svg',
-      'assets/lessons/van/step_04.svg',
-      'assets/lessons/van/step_05.svg',
-      'assets/lessons/van/step_06.svg',
+      'assets/lessons/van/step_01.json',
+      'assets/lessons/van/step_02.json',
+      'assets/lessons/van/step_03.json',
+      'assets/lessons/van/step_04.json',
+      'assets/lessons/van/step_05.json',
+      'assets/lessons/van/step_06.json',
     ],
     prompt: 'Нарисувай ван с голямо пространство, прозорци и две колела.',
     voiceText: 'Начертавай правоъгълник с голямо пространство. Добави прозорци и колела. Накрая направи малка врата.',
@@ -368,14 +370,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🚜',
     accent: const Color(0xFFD9C2FF),
 
-    finalPreviewAsset: 'assets/lessons/tractor/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/tractor/final_preview.json',
     stepAssets: [
-      'assets/lessons/tractor/step_01.svg',
-      'assets/lessons/tractor/step_02.svg',
-      'assets/lessons/tractor/step_03.svg',
-      'assets/lessons/tractor/step_04.svg',
-      'assets/lessons/tractor/step_05.svg',
-      'assets/lessons/tractor/step_06.svg',
+      'assets/lessons/tractor/step_01.json',
+      'assets/lessons/tractor/step_02.json',
+      'assets/lessons/tractor/step_03.json',
+      'assets/lessons/tractor/step_04.json',
+      'assets/lessons/tractor/step_05.json',
+      'assets/lessons/tractor/step_06.json',
     ],
     prompt: 'Нарисувай трактор с голяма кабина, големи колела и малка рука.',
     voiceText: 'Начертавай голяма кабина и тяло. След това добави два големи колела и малка ръка отпред.',
@@ -392,14 +394,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🚒',
     accent: const Color(0xFFFF7F7F),
 
-    finalPreviewAsset: 'assets/lessons/firetruck/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/firetruck/final_preview.json',
     stepAssets: [
-      'assets/lessons/firetruck/step_01.svg',
-      'assets/lessons/firetruck/step_02.svg',
-      'assets/lessons/firetruck/step_03.svg',
-      'assets/lessons/firetruck/step_04.svg',
-      'assets/lessons/firetruck/step_05.svg',
-      'assets/lessons/firetruck/step_06.svg',
+      'assets/lessons/firetruck/step_01.json',
+      'assets/lessons/firetruck/step_02.json',
+      'assets/lessons/firetruck/step_03.json',
+      'assets/lessons/firetruck/step_04.json',
+      'assets/lessons/firetruck/step_05.json',
+      'assets/lessons/firetruck/step_06.json',
     ],
     prompt: 'Нарисувай пожарна кола с червено тяло и сини светлини.',
     voiceText: 'Начертавай червено тяло и кабината. Добави колела и две сини светлини. Накрая рисувай люка и звънец.',
@@ -416,14 +418,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🚓',
     accent: const Color(0xFF6DA9FF),
 
-    finalPreviewAsset: 'assets/lessons/police/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/police/final_preview.json',
     stepAssets: [
-      'assets/lessons/police/step_01.svg',
-      'assets/lessons/police/step_02.svg',
-      'assets/lessons/police/step_03.svg',
-      'assets/lessons/police/step_04.svg',
-      'assets/lessons/police/step_05.svg',
-      'assets/lessons/police/step_06.svg',
+      'assets/lessons/police/step_01.json',
+      'assets/lessons/police/step_02.json',
+      'assets/lessons/police/step_03.json',
+      'assets/lessons/police/step_04.json',
+      'assets/lessons/police/step_05.json',
+      'assets/lessons/police/step_06.json',
     ],
     prompt: 'Нарисувай полицейска кола с сини и червени ленти и светлини.',
     voiceText: 'Начертавай голямо тяло. Добави синьо-червени ленти, колела и светлини. Накрая добави вратата и фаровете.',
@@ -440,14 +442,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🏠',
     accent: const Color(0xFFB9FBC0),
 
-    finalPreviewAsset: 'assets/lessons/house/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/house/final_preview.json',
     stepAssets: [
-      'assets/lessons/house/step_01.svg',
-      'assets/lessons/house/step_02.svg',
-      'assets/lessons/house/step_03.svg',
-      'assets/lessons/house/step_04.svg',
-      'assets/lessons/house/step_05.svg',
-      'assets/lessons/house/step_06.svg',
+      'assets/lessons/house/step_01.json',
+      'assets/lessons/house/step_02.json',
+      'assets/lessons/house/step_03.json',
+      'assets/lessons/house/step_04.json',
+      'assets/lessons/house/step_05.json',
+      'assets/lessons/house/step_06.json',
     ],
     prompt: 'Нарисувай къща с правоъгълници, покрив и врата.',
     voiceText: 'Начертавай голям квадрат. После добави покрива и вратата. Накрая нарисувай прозорци и комин.',
@@ -464,14 +466,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🏡',
     accent: const Color(0xFFFACBFF),
 
-    finalPreviewAsset: 'assets/lessons/small_house/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/small_house/final_preview.json',
     stepAssets: [
-      'assets/lessons/small_house/step_01.svg',
-      'assets/lessons/small_house/step_02.svg',
-      'assets/lessons/small_house/step_03.svg',
-      'assets/lessons/small_house/step_04.svg',
-      'assets/lessons/small_house/step_05.svg',
-      'assets/lessons/small_house/step_06.svg',
+      'assets/lessons/small_house/step_01.json',
+      'assets/lessons/small_house/step_02.json',
+      'assets/lessons/small_house/step_03.json',
+      'assets/lessons/small_house/step_04.json',
+      'assets/lessons/small_house/step_05.json',
+      'assets/lessons/small_house/step_06.json',
     ],
     prompt: 'Нарисувай малка къща с кръгло цветно дворче и покрив.',
     voiceText: 'Създай малка къща с покрив и врата. Добави две малки прозорчета и дърво до нея.',
@@ -488,14 +490,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🏝️',
     accent: const Color(0xFFFFD166),
 
-    finalPreviewAsset: 'assets/lessons/villa/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/villa/final_preview.json',
     stepAssets: [
-      'assets/lessons/villa/step_01.svg',
-      'assets/lessons/villa/step_02.svg',
-      'assets/lessons/villa/step_03.svg',
-      'assets/lessons/villa/step_04.svg',
-      'assets/lessons/villa/step_05.svg',
-      'assets/lessons/villa/step_06.svg',
+      'assets/lessons/villa/step_01.json',
+      'assets/lessons/villa/step_02.json',
+      'assets/lessons/villa/step_03.json',
+      'assets/lessons/villa/step_04.json',
+      'assets/lessons/villa/step_05.json',
+      'assets/lessons/villa/step_06.json',
     ],
     prompt: 'Нарисувай вила с две къщи, палми и пътека.',
     voiceText: 'Направи голяма основна къща и една по-малка до нея. Добави палми и пътека отпред.',
@@ -512,13 +514,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🛝',
     accent: const Color(0xFFBDE0FE),
 
-    finalPreviewAsset: 'assets/lessons/playground/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/playground/final_preview.json',
     stepAssets: [
-      'assets/lessons/playground/step_01.svg',
-      'assets/lessons/playground/step_02.svg',
-      'assets/lessons/playground/step_03.svg',
-      'assets/lessons/playground/step_04.svg',
-      'assets/lessons/playground/step_05.svg',
+      'assets/lessons/playground/step_01.json',
+      'assets/lessons/playground/step_02.json',
+      'assets/lessons/playground/step_03.json',
+      'assets/lessons/playground/step_04.json',
+      'assets/lessons/playground/step_05.json',
     ],
     prompt: 'Нарисувай пързалка, стълби и безопасна площадка.',
     voiceText: 'Начертавай детска площадка, след това стълбите и пързалката. Добави ограда и малка сянка.',
@@ -535,13 +537,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🛶',
     accent: const Color(0xFF9AD1D4),
 
-    finalPreviewAsset: 'assets/lessons/boat/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/boat/final_preview.json',
     stepAssets: [
-      'assets/lessons/boat/step_01.svg',
-      'assets/lessons/boat/step_02.svg',
-      'assets/lessons/boat/step_03.svg',
-      'assets/lessons/boat/step_04.svg',
-      'assets/lessons/boat/step_05.svg',
+      'assets/lessons/boat/step_01.json',
+      'assets/lessons/boat/step_02.json',
+      'assets/lessons/boat/step_03.json',
+      'assets/lessons/boat/step_04.json',
+      'assets/lessons/boat/step_05.json',
     ],
     prompt: 'Нарисувай малък лоден кораб, вълни и флагче.',
     voiceText: 'Начертавай дълго тяло на лодка. После добави флагче и вълни под нея. Накрая добави малък мачт.',
@@ -558,14 +560,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🏠',
     accent: const Color(0xFFFFE69A),
 
-    finalPreviewAsset: 'assets/lessons/sun_house/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/sun_house/final_preview.json',
     stepAssets: [
-      'assets/lessons/sun_house/step_01.svg',
-      'assets/lessons/sun_house/step_02.svg',
-      'assets/lessons/sun_house/step_03.svg',
-      'assets/lessons/sun_house/step_04.svg',
-      'assets/lessons/sun_house/step_05.svg',
-      'assets/lessons/sun_house/step_06.svg',
+      'assets/lessons/sun_house/step_01.json',
+      'assets/lessons/sun_house/step_02.json',
+      'assets/lessons/sun_house/step_03.json',
+      'assets/lessons/sun_house/step_04.json',
+      'assets/lessons/sun_house/step_05.json',
+      'assets/lessons/sun_house/step_06.json',
     ],
     prompt: 'Нарисувай слънчев дом с покрив, прозорци, дърво и слънце.',
     voiceText: 'Начертавай къща с покрив и врата. Добави слънце в небето. Накрая добави дърво и големи прозорци.',
@@ -582,13 +584,13 @@ final List<DrawingLesson> lessons = [
     emoji: '⛄',
     accent: const Color(0xFFBFE7FF),
 
-    finalPreviewAsset: 'assets/lessons/snowman/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/snowman/final_preview.json',
     stepAssets: [
-      'assets/lessons/snowman/step_01.svg',
-      'assets/lessons/snowman/step_02.svg',
-      'assets/lessons/snowman/step_03.svg',
-      'assets/lessons/snowman/step_04.svg',
-      'assets/lessons/snowman/step_05.svg',
+      'assets/lessons/snowman/step_01.json',
+      'assets/lessons/snowman/step_02.json',
+      'assets/lessons/snowman/step_03.json',
+      'assets/lessons/snowman/step_04.json',
+      'assets/lessons/snowman/step_05.json',
     ],
     prompt: 'Нарисувай снежен човек с две снежни топки, шапка и малък шал.',
     voiceText: 'Първо начертавай голям кръг за тялото. После добави по-малък кръг за главата. Накрая нарисувай шапката, очите, носа и метлата.',
@@ -605,13 +607,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍎',
     accent: const Color(0xFFFFB3B3),
 
-    finalPreviewAsset: 'assets/lessons/apple/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/apple/final_preview.json',
     stepAssets: [
-      'assets/lessons/apple/step_01.svg',
-      'assets/lessons/apple/step_02.svg',
-      'assets/lessons/apple/step_03.svg',
-      'assets/lessons/apple/step_04.svg',
-      'assets/lessons/apple/step_05.svg',
+      'assets/lessons/apple/step_01.json',
+      'assets/lessons/apple/step_02.json',
+      'assets/lessons/apple/step_03.json',
+      'assets/lessons/apple/step_04.json',
+      'assets/lessons/apple/step_05.json',
     ],
     prompt: 'Нарисувай ябълка с овална форма, дръжка и листо.',
     voiceText: 'Започни с овална ябълка. Добави дръжката и листото. Накрая направи малка вдлъбнатина в дъното.',
@@ -628,13 +630,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍐',
     accent: const Color(0xFFBFEBA9),
 
-    finalPreviewAsset: 'assets/lessons/pear/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/pear/final_preview.json',
     stepAssets: [
-      'assets/lessons/pear/step_01.svg',
-      'assets/lessons/pear/step_02.svg',
-      'assets/lessons/pear/step_03.svg',
-      'assets/lessons/pear/step_04.svg',
-      'assets/lessons/pear/step_05.svg',
+      'assets/lessons/pear/step_01.json',
+      'assets/lessons/pear/step_02.json',
+      'assets/lessons/pear/step_03.json',
+      'assets/lessons/pear/step_04.json',
+      'assets/lessons/pear/step_05.json',
     ],
     prompt: 'Нарисувай круша с дълга форма, дръжка и листо.',
     voiceText: 'Направи леко удължена форма. После добави дръжката и листото. Накрая направи дълбока линия в средата.',
@@ -651,13 +653,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍊',
     accent: const Color(0xFFFFCF73),
 
-    finalPreviewAsset: 'assets/lessons/orange/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/orange/final_preview.json',
     stepAssets: [
-      'assets/lessons/orange/step_01.svg',
-      'assets/lessons/orange/step_02.svg',
-      'assets/lessons/orange/step_03.svg',
-      'assets/lessons/orange/step_04.svg',
-      'assets/lessons/orange/step_05.svg',
+      'assets/lessons/orange/step_01.json',
+      'assets/lessons/orange/step_02.json',
+      'assets/lessons/orange/step_03.json',
+      'assets/lessons/orange/step_04.json',
+      'assets/lessons/orange/step_05.json',
     ],
     prompt: 'Нарисувай портокал с кръгла форма и малка дръжка.',
     voiceText: 'Начертавай кръг. После добави дръжката и малките сегменти. Накрая направи къса линия по средата.',
@@ -674,13 +676,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍌',
     accent: const Color(0xFFEADF5B),
 
-    finalPreviewAsset: 'assets/lessons/banana/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/banana/final_preview.json',
     stepAssets: [
-      'assets/lessons/banana/step_01.svg',
-      'assets/lessons/banana/step_02.svg',
-      'assets/lessons/banana/step_03.svg',
-      'assets/lessons/banana/step_04.svg',
-      'assets/lessons/banana/step_05.svg',
+      'assets/lessons/banana/step_01.json',
+      'assets/lessons/banana/step_02.json',
+      'assets/lessons/banana/step_03.json',
+      'assets/lessons/banana/step_04.json',
+      'assets/lessons/banana/step_05.json',
     ],
     prompt: 'Нарисувай банан с дълга полу-овална форма.',
     voiceText: 'Начертавай дълъг полукръг. После добави краищата и малка бразда. Накрая направи лек завой по средата.',
@@ -697,13 +699,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍇',
     accent: const Color(0xFFB38BFF),
 
-    finalPreviewAsset: 'assets/lessons/grapes/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/grapes/final_preview.json',
     stepAssets: [
-      'assets/lessons/grapes/step_01.svg',
-      'assets/lessons/grapes/step_02.svg',
-      'assets/lessons/grapes/step_03.svg',
-      'assets/lessons/grapes/step_04.svg',
-      'assets/lessons/grapes/step_05.svg',
+      'assets/lessons/grapes/step_01.json',
+      'assets/lessons/grapes/step_02.json',
+      'assets/lessons/grapes/step_03.json',
+      'assets/lessons/grapes/step_04.json',
+      'assets/lessons/grapes/step_05.json',
     ],
     prompt: 'Нарисувай гроздето с малки кръгли зърна и листо.',
     voiceText: 'Създай малки кръгли плодчета в група. Накрая добави листото и стъблото. Прави формата леко спретната и симетрична.',
@@ -720,13 +722,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍓',
     accent: const Color(0xFFFF8A8A),
 
-    finalPreviewAsset: 'assets/lessons/strawberry/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/strawberry/final_preview.json',
     stepAssets: [
-      'assets/lessons/strawberry/step_01.svg',
-      'assets/lessons/strawberry/step_02.svg',
-      'assets/lessons/strawberry/step_03.svg',
-      'assets/lessons/strawberry/step_04.svg',
-      'assets/lessons/strawberry/step_05.svg',
+      'assets/lessons/strawberry/step_01.json',
+      'assets/lessons/strawberry/step_02.json',
+      'assets/lessons/strawberry/step_03.json',
+      'assets/lessons/strawberry/step_04.json',
+      'assets/lessons/strawberry/step_05.json',
     ],
     prompt: 'Нарисувай ягода с малки семена и зелено листо.',
     voiceText: 'Начертавай сладко яйцевидно тяло. Добави малки семена и зелени листа. Накрая добави дръжката.',
@@ -743,13 +745,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍉',
     accent: const Color(0xFF7EDC8A),
 
-    finalPreviewAsset: 'assets/lessons/watermelon/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/watermelon/final_preview.json',
     stepAssets: [
-      'assets/lessons/watermelon/step_01.svg',
-      'assets/lessons/watermelon/step_02.svg',
-      'assets/lessons/watermelon/step_03.svg',
-      'assets/lessons/watermelon/step_04.svg',
-      'assets/lessons/watermelon/step_05.svg',
+      'assets/lessons/watermelon/step_01.json',
+      'assets/lessons/watermelon/step_02.json',
+      'assets/lessons/watermelon/step_03.json',
+      'assets/lessons/watermelon/step_04.json',
+      'assets/lessons/watermelon/step_05.json',
     ],
     prompt: 'Нарисувай диня с вълнообразна форма и семена.',
     voiceText: 'Начертавай голяма овална диня. Добави светли линии и семена. След това направи малка дръжка.',
@@ -766,13 +768,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍑',
     accent: const Color(0xFFFFAA7A),
 
-    finalPreviewAsset: 'assets/lessons/peach/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/peach/final_preview.json',
     stepAssets: [
-      'assets/lessons/peach/step_01.svg',
-      'assets/lessons/peach/step_02.svg',
-      'assets/lessons/peach/step_03.svg',
-      'assets/lessons/peach/step_04.svg',
-      'assets/lessons/peach/step_05.svg',
+      'assets/lessons/peach/step_01.json',
+      'assets/lessons/peach/step_02.json',
+      'assets/lessons/peach/step_03.json',
+      'assets/lessons/peach/step_04.json',
+      'assets/lessons/peach/step_05.json',
     ],
     prompt: 'Нарисувай праскова с гладка форма и зелена дръжка.',
     voiceText: 'Първо начертавай пухкава плодова форма. Добави дръжката и листото. Накрая направи лек завой около ръба.',
@@ -789,13 +791,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍒',
     accent: const Color(0xFFFC5B68),
 
-    finalPreviewAsset: 'assets/lessons/cherry/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/cherry/final_preview.json',
     stepAssets: [
-      'assets/lessons/cherry/step_01.svg',
-      'assets/lessons/cherry/step_02.svg',
-      'assets/lessons/cherry/step_03.svg',
-      'assets/lessons/cherry/step_04.svg',
-      'assets/lessons/cherry/step_05.svg',
+      'assets/lessons/cherry/step_01.json',
+      'assets/lessons/cherry/step_02.json',
+      'assets/lessons/cherry/step_03.json',
+      'assets/lessons/cherry/step_04.json',
+      'assets/lessons/cherry/step_05.json',
     ],
     prompt: 'Нарисувай череша с две сливи и зелени листа.',
     voiceText: 'Направи две малки кръгли череши. Добави стъблата и листата. Накрая допълни фините детайли.',
@@ -812,21 +814,17 @@ final List<DrawingLesson> lessons = [
     emoji: '🍋',
     accent: const Color(0xFFF9E76D),
 
-    finalPreviewAsset: 'assets/lessons/lemon/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/lemon/final_preview.json',
     stepAssets: [
-      'assets/lessons/lemon/step_01.svg',
-      'assets/lessons/lemon/step_02.svg',
-      'assets/lessons/lemon/step_03.svg',
-      'assets/lessons/lemon/step_04.svg',
-      'assets/lessons/lemon/step_05.svg',
+      'assets/lessons/lemon/step_01.json',
+      'assets/lessons/lemon/step_02.json',
+      'assets/lessons/lemon/step_03.json',
+      'assets/lessons/lemon/step_04.json',
+      'assets/lessons/lemon/step_05.json',
     ],
     prompt: 'Нарисувай лимон с вълнообразна форма и малка дръжка.',
     voiceText: 'Начертавай леко овален лимон. После добави дръжката и малките сегменти. Накрая направи вълнообразни линии.',
-    steps: [
-      'Начертавай лимонът.',
-      'Добави дръжката.',
-      'Дорисувай сегментите.',
-    ],
+    steps: ['Начертавай лимонът.', 'Добави дръжката.', 'Дорисувай сегментите.'],
   ),
   DrawingLesson(
     id: 32,
@@ -835,21 +833,17 @@ final List<DrawingLesson> lessons = [
     emoji: '🥕',
     accent: const Color(0xFFFFB366),
 
-    finalPreviewAsset: 'assets/lessons/carrot/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/carrot/final_preview.json',
     stepAssets: [
-      'assets/lessons/carrot/step_01.svg',
-      'assets/lessons/carrot/step_02.svg',
-      'assets/lessons/carrot/step_03.svg',
-      'assets/lessons/carrot/step_04.svg',
-      'assets/lessons/carrot/step_05.svg',
+      'assets/lessons/carrot/step_01.json',
+      'assets/lessons/carrot/step_02.json',
+      'assets/lessons/carrot/step_03.json',
+      'assets/lessons/carrot/step_04.json',
+      'assets/lessons/carrot/step_05.json',
     ],
     prompt: 'Нарисувай морков с заострена форма и зелени листа.',
     voiceText: 'Начертавай остро удължено коренче. Добави зеленията листа. Накрая направи малка дълбочина по средата.',
-    steps: [
-      'Начертавай моркова.',
-      'Добави листата.',
-      'Дорисувай детайлите.',
-    ],
+    steps: ['Начертавай моркова.', 'Добави листата.', 'Дорисувай детайлите.'],
   ),
   DrawingLesson(
     id: 33,
@@ -858,13 +852,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🍅',
     accent: const Color(0xFFFF6B6B),
 
-    finalPreviewAsset: 'assets/lessons/tomato/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/tomato/final_preview.json',
     stepAssets: [
-      'assets/lessons/tomato/step_01.svg',
-      'assets/lessons/tomato/step_02.svg',
-      'assets/lessons/tomato/step_03.svg',
-      'assets/lessons/tomato/step_04.svg',
-      'assets/lessons/tomato/step_05.svg',
+      'assets/lessons/tomato/step_01.json',
+      'assets/lessons/tomato/step_02.json',
+      'assets/lessons/tomato/step_03.json',
+      'assets/lessons/tomato/step_04.json',
+      'assets/lessons/tomato/step_05.json',
     ],
     prompt: 'Нарисувай домат с кръгла форма и зелено дръжче.',
     voiceText: 'Начертавай кръгъл домат. Добави дръжчето и листото. Накрая направи малки семенни линии.',
@@ -881,21 +875,17 @@ final List<DrawingLesson> lessons = [
     emoji: '🥒',
     accent: const Color(0xFF7DE48A),
 
-    finalPreviewAsset: 'assets/lessons/cucumber/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/cucumber/final_preview.json',
     stepAssets: [
-      'assets/lessons/cucumber/step_01.svg',
-      'assets/lessons/cucumber/step_02.svg',
-      'assets/lessons/cucumber/step_03.svg',
-      'assets/lessons/cucumber/step_04.svg',
-      'assets/lessons/cucumber/step_05.svg',
+      'assets/lessons/cucumber/step_01.json',
+      'assets/lessons/cucumber/step_02.json',
+      'assets/lessons/cucumber/step_03.json',
+      'assets/lessons/cucumber/step_04.json',
+      'assets/lessons/cucumber/step_05.json',
     ],
     prompt: 'Нарисувай краставица с удължена форма и малки бразди.',
     voiceText: 'Направи дълга цилиндрична форма. Добави леките линии и дръжката. Накрая направи върха.',
-    steps: [
-      'Начертавай формата.',
-      'Добави браздите.',
-      'Дорисувай дръжката.',
-    ],
+    steps: ['Начертавай формата.', 'Добави браздите.', 'Дорисувай дръжката.'],
   ),
   DrawingLesson(
     id: 35,
@@ -904,13 +894,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🌶️',
     accent: const Color(0xFFFF7F7F),
 
-    finalPreviewAsset: 'assets/lessons/pepper/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/pepper/final_preview.json',
     stepAssets: [
-      'assets/lessons/pepper/step_01.svg',
-      'assets/lessons/pepper/step_02.svg',
-      'assets/lessons/pepper/step_03.svg',
-      'assets/lessons/pepper/step_04.svg',
-      'assets/lessons/pepper/step_05.svg',
+      'assets/lessons/pepper/step_01.json',
+      'assets/lessons/pepper/step_02.json',
+      'assets/lessons/pepper/step_03.json',
+      'assets/lessons/pepper/step_04.json',
+      'assets/lessons/pepper/step_05.json',
     ],
     prompt: 'Нарисувай чушка с леко сплескана форма и дръжка.',
     voiceText: 'Начертавай малка широколистна чушка. Добави дръжката и листото. Накрая направи тънкия ръб.',
@@ -927,21 +917,17 @@ final List<DrawingLesson> lessons = [
     emoji: '🥔',
     accent: const Color(0xFFB58C5E),
 
-    finalPreviewAsset: 'assets/lessons/potato/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/potato/final_preview.json',
     stepAssets: [
-      'assets/lessons/potato/step_01.svg',
-      'assets/lessons/potato/step_02.svg',
-      'assets/lessons/potato/step_03.svg',
-      'assets/lessons/potato/step_04.svg',
-      'assets/lessons/potato/step_05.svg',
+      'assets/lessons/potato/step_01.json',
+      'assets/lessons/potato/step_02.json',
+      'assets/lessons/potato/step_03.json',
+      'assets/lessons/potato/step_04.json',
+      'assets/lessons/potato/step_05.json',
     ],
     prompt: 'Нарисувай картоф с гладки форми и малки очички.',
     voiceText: 'Начертавай леко неравен корен. Добави дупките и дръжката. Накрая направи плавни линии по краищата.',
-    steps: [
-      'Начертавай картофа.',
-      'Добави дупките.',
-      'Дорисувай дръжката.',
-    ],
+    steps: ['Начертавай картофа.', 'Добави дупките.', 'Дорисувай дръжката.'],
   ),
   DrawingLesson(
     id: 37,
@@ -950,13 +936,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🥦',
     accent: const Color(0xFF7FD183),
 
-    finalPreviewAsset: 'assets/lessons/broccoli/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/broccoli/final_preview.json',
     stepAssets: [
-      'assets/lessons/broccoli/step_01.svg',
-      'assets/lessons/broccoli/step_02.svg',
-      'assets/lessons/broccoli/step_03.svg',
-      'assets/lessons/broccoli/step_04.svg',
-      'assets/lessons/broccoli/step_05.svg',
+      'assets/lessons/broccoli/step_01.json',
+      'assets/lessons/broccoli/step_02.json',
+      'assets/lessons/broccoli/step_03.json',
+      'assets/lessons/broccoli/step_04.json',
+      'assets/lessons/broccoli/step_05.json',
     ],
     prompt: 'Нарисувай броколи с малки зелени цветчета и стъбло.',
     voiceText: 'Първо направи голяма глава от малки кръгли детайли. После добави стъблото и листата. Накрая съединяваш формичките.',
@@ -973,13 +959,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🧅',
     accent: const Color(0xFFD8B4FF),
 
-    finalPreviewAsset: 'assets/lessons/onion/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/onion/final_preview.json',
     stepAssets: [
-      'assets/lessons/onion/step_01.svg',
-      'assets/lessons/onion/step_02.svg',
-      'assets/lessons/onion/step_03.svg',
-      'assets/lessons/onion/step_04.svg',
-      'assets/lessons/onion/step_05.svg',
+      'assets/lessons/onion/step_01.json',
+      'assets/lessons/onion/step_02.json',
+      'assets/lessons/onion/step_03.json',
+      'assets/lessons/onion/step_04.json',
+      'assets/lessons/onion/step_05.json',
     ],
     prompt: 'Нарисувай лук с кръгла форма и зелени листа.',
     voiceText: 'Начертавай леко заоблен лук. Добави късото стъбло и листата. Накрая направи вътрешните слоеве.',
@@ -996,13 +982,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🥬',
     accent: const Color(0xFF8CE28C),
 
-    finalPreviewAsset: 'assets/lessons/cabbage/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/cabbage/final_preview.json',
     stepAssets: [
-      'assets/lessons/cabbage/step_01.svg',
-      'assets/lessons/cabbage/step_02.svg',
-      'assets/lessons/cabbage/step_03.svg',
-      'assets/lessons/cabbage/step_04.svg',
-      'assets/lessons/cabbage/step_05.svg',
+      'assets/lessons/cabbage/step_01.json',
+      'assets/lessons/cabbage/step_02.json',
+      'assets/lessons/cabbage/step_03.json',
+      'assets/lessons/cabbage/step_04.json',
+      'assets/lessons/cabbage/step_05.json',
     ],
     prompt: 'Нарисувай зеле с пухкави листа и стъбло.',
     voiceText: 'Начертавай обща глава от няколко листа. Добави стъблото и последните листа по долу. Завърши с леко разширяване.',
@@ -1019,21 +1005,17 @@ final List<DrawingLesson> lessons = [
     emoji: '🌽',
     accent: const Color(0xFFE4D16E),
 
-    finalPreviewAsset: 'assets/lessons/corn/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/corn/final_preview.json',
     stepAssets: [
-      'assets/lessons/corn/step_01.svg',
-      'assets/lessons/corn/step_02.svg',
-      'assets/lessons/corn/step_03.svg',
-      'assets/lessons/corn/step_04.svg',
-      'assets/lessons/corn/step_05.svg',
+      'assets/lessons/corn/step_01.json',
+      'assets/lessons/corn/step_02.json',
+      'assets/lessons/corn/step_03.json',
+      'assets/lessons/corn/step_04.json',
+      'assets/lessons/corn/step_05.json',
     ],
     prompt: 'Нарисувай царевица с зърна и листа.',
     voiceText: 'Първо начертавай стъблото и листата. После добави зърната в гъста група. Накрая направи фините детайли.',
-    steps: [
-      'Начертавай стъблото.',
-      'Добави листата.',
-      'Дорисувай зърната.',
-    ],
+    steps: ['Начертавай стъблото.', 'Добави листата.', 'Дорисувай зърната.'],
   ),
   DrawingLesson(
     id: 41,
@@ -1042,13 +1024,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🎃',
     accent: const Color(0xFFFFA857),
 
-    finalPreviewAsset: 'assets/lessons/pumpkin/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/pumpkin/final_preview.json',
     stepAssets: [
-      'assets/lessons/pumpkin/step_01.svg',
-      'assets/lessons/pumpkin/step_02.svg',
-      'assets/lessons/pumpkin/step_03.svg',
-      'assets/lessons/pumpkin/step_04.svg',
-      'assets/lessons/pumpkin/step_05.svg',
+      'assets/lessons/pumpkin/step_01.json',
+      'assets/lessons/pumpkin/step_02.json',
+      'assets/lessons/pumpkin/step_03.json',
+      'assets/lessons/pumpkin/step_04.json',
+      'assets/lessons/pumpkin/step_05.json',
     ],
     prompt: 'Нарисувай тиква с заоблена форма и листо.',
     voiceText: 'Начертавай голямо овално тяло. Добави стъблото и листото. Накрая направи малки линии по страните.',
@@ -1065,14 +1047,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🏫',
     accent: const Color(0xFF9CCBFF),
 
-    finalPreviewAsset: 'assets/lessons/school/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/school/final_preview.json',
     stepAssets: [
-      'assets/lessons/school/step_01.svg',
-      'assets/lessons/school/step_02.svg',
-      'assets/lessons/school/step_03.svg',
-      'assets/lessons/school/step_04.svg',
-      'assets/lessons/school/step_05.svg',
-      'assets/lessons/school/step_06.svg',
+      'assets/lessons/school/step_01.json',
+      'assets/lessons/school/step_02.json',
+      'assets/lessons/school/step_03.json',
+      'assets/lessons/school/step_04.json',
+      'assets/lessons/school/step_05.json',
+      'assets/lessons/school/step_06.json',
     ],
     prompt: 'Нарисувай училище с вход, прозорци и покрив.',
     voiceText: 'Начертавай голяма правоъгълна сграда. Добави покрива, входа и прозорците. Накрая направи малка стълба.',
@@ -1089,14 +1071,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🏰',
     accent: const Color(0xFFDDBBFF),
 
-    finalPreviewAsset: 'assets/lessons/castle/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/castle/final_preview.json',
     stepAssets: [
-      'assets/lessons/castle/step_01.svg',
-      'assets/lessons/castle/step_02.svg',
-      'assets/lessons/castle/step_03.svg',
-      'assets/lessons/castle/step_04.svg',
-      'assets/lessons/castle/step_05.svg',
-      'assets/lessons/castle/step_06.svg',
+      'assets/lessons/castle/step_01.json',
+      'assets/lessons/castle/step_02.json',
+      'assets/lessons/castle/step_03.json',
+      'assets/lessons/castle/step_04.json',
+      'assets/lessons/castle/step_05.json',
+      'assets/lessons/castle/step_06.json',
     ],
     prompt: 'Нарисувай замък с кули, врата и прозорци.',
     voiceText: 'Първо начертавай основната база. После добави две кули и входната врата. Накрая нарисувай прозорците и стените.',
@@ -1113,14 +1095,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🏪',
     accent: const Color(0xFFFFD8A8),
 
-    finalPreviewAsset: 'assets/lessons/bakery/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/bakery/final_preview.json',
     stepAssets: [
-      'assets/lessons/bakery/step_01.svg',
-      'assets/lessons/bakery/step_02.svg',
-      'assets/lessons/bakery/step_03.svg',
-      'assets/lessons/bakery/step_04.svg',
-      'assets/lessons/bakery/step_05.svg',
-      'assets/lessons/bakery/step_06.svg',
+      'assets/lessons/bakery/step_01.json',
+      'assets/lessons/bakery/step_02.json',
+      'assets/lessons/bakery/step_03.json',
+      'assets/lessons/bakery/step_04.json',
+      'assets/lessons/bakery/step_05.json',
+      'assets/lessons/bakery/step_06.json',
     ],
     prompt: 'Нарисувай пекарна с витрина, покрив и вратa.',
     voiceText: 'Начертавай малка сграда. Добави прозорците и витрината. Накрая направи покрива и вратата.',
@@ -1137,14 +1119,14 @@ final List<DrawingLesson> lessons = [
     emoji: '🗼',
     accent: const Color(0xFF9ADFBF),
 
-    finalPreviewAsset: 'assets/lessons/tower/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/tower/final_preview.json',
     stepAssets: [
-      'assets/lessons/tower/step_01.svg',
-      'assets/lessons/tower/step_02.svg',
-      'assets/lessons/tower/step_03.svg',
-      'assets/lessons/tower/step_04.svg',
-      'assets/lessons/tower/step_05.svg',
-      'assets/lessons/tower/step_06.svg',
+      'assets/lessons/tower/step_01.json',
+      'assets/lessons/tower/step_02.json',
+      'assets/lessons/tower/step_03.json',
+      'assets/lessons/tower/step_04.json',
+      'assets/lessons/tower/step_05.json',
+      'assets/lessons/tower/step_06.json',
     ],
     prompt: 'Нарисувай кула с високи стени и малки прозорци.',
     voiceText: 'Първо начертавай тясна висока кула. После добави върха и прозорците. Накрая направи основата.',
@@ -1161,22 +1143,18 @@ final List<DrawingLesson> lessons = [
     emoji: '🏢',
     accent: const Color(0xFF9ED7FF),
 
-    finalPreviewAsset: 'assets/lessons/apartment/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/apartment/final_preview.json',
     stepAssets: [
-      'assets/lessons/apartment/step_01.svg',
-      'assets/lessons/apartment/step_02.svg',
-      'assets/lessons/apartment/step_03.svg',
-      'assets/lessons/apartment/step_04.svg',
-      'assets/lessons/apartment/step_05.svg',
-      'assets/lessons/apartment/step_06.svg',
+      'assets/lessons/apartment/step_01.json',
+      'assets/lessons/apartment/step_02.json',
+      'assets/lessons/apartment/step_03.json',
+      'assets/lessons/apartment/step_04.json',
+      'assets/lessons/apartment/step_05.json',
+      'assets/lessons/apartment/step_06.json',
     ],
     prompt: 'Нарисувай апартамент с много прозорци и вход.',
     voiceText: 'Начертавай висока сграда. После добави редове прозорци и входната врата. Накрая направи покрива и линиите.',
-    steps: [
-      'Начертавай сградата.',
-      'Добави прозорците.',
-      'Дорисувай входа.',
-    ],
+    steps: ['Начертавай сградата.', 'Добави прозорците.', 'Дорисувай входа.'],
   ),
   DrawingLesson(
     id: 47,
@@ -1185,13 +1163,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🤖',
     accent: const Color(0xFF7DE2D1),
 
-    finalPreviewAsset: 'assets/lessons/robot/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/robot/final_preview.json',
     stepAssets: [
-      'assets/lessons/robot/step_01.svg',
-      'assets/lessons/robot/step_02.svg',
-      'assets/lessons/robot/step_03.svg',
-      'assets/lessons/robot/step_04.svg',
-      'assets/lessons/robot/step_05.svg',
+      'assets/lessons/robot/step_01.json',
+      'assets/lessons/robot/step_02.json',
+      'assets/lessons/robot/step_03.json',
+      'assets/lessons/robot/step_04.json',
+      'assets/lessons/robot/step_05.json',
     ],
     prompt: 'Нарисувай робот с главата, ръцете и краката.',
     voiceText: 'Начертавай квадратна глава. Добави очите, ръцете и краката. Накрая направи тялото и жиците.',
@@ -1208,13 +1186,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🥤',
     accent: const Color(0xFF82D9FF),
 
-    finalPreviewAsset: 'assets/lessons/mixer/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/mixer/final_preview.json',
     stepAssets: [
-      'assets/lessons/mixer/step_01.svg',
-      'assets/lessons/mixer/step_02.svg',
-      'assets/lessons/mixer/step_03.svg',
-      'assets/lessons/mixer/step_04.svg',
-      'assets/lessons/mixer/step_05.svg',
+      'assets/lessons/mixer/step_01.json',
+      'assets/lessons/mixer/step_02.json',
+      'assets/lessons/mixer/step_03.json',
+      'assets/lessons/mixer/step_04.json',
+      'assets/lessons/mixer/step_05.json',
     ],
     prompt: 'Нарисувай миксер с контейнер и дръжка.',
     voiceText: 'Начертавай основния контейнер. Добави дръжката и моторната база. Накрая направи силуета на машината.',
@@ -1231,13 +1209,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🛠️',
     accent: const Color(0xFFFFC58F),
 
-    finalPreviewAsset: 'assets/lessons/drill/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/drill/final_preview.json',
     stepAssets: [
-      'assets/lessons/drill/step_01.svg',
-      'assets/lessons/drill/step_02.svg',
-      'assets/lessons/drill/step_03.svg',
-      'assets/lessons/drill/step_04.svg',
-      'assets/lessons/drill/step_05.svg',
+      'assets/lessons/drill/step_01.json',
+      'assets/lessons/drill/step_02.json',
+      'assets/lessons/drill/step_03.json',
+      'assets/lessons/drill/step_04.json',
+      'assets/lessons/drill/step_05.json',
     ],
     prompt: 'Нарисувай дрелка с ръкохватка и бита.',
     voiceText: 'Първо начертавай основната дръжка. Добави бита и двигателя. Накрая направи малките детайли.',
@@ -1254,22 +1232,18 @@ final List<DrawingLesson> lessons = [
     emoji: '🚜',
     accent: const Color(0xFFB1D9FF),
 
-    finalPreviewAsset: 'assets/lessons/harvester/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/harvester/final_preview.json',
     stepAssets: [
-      'assets/lessons/harvester/step_01.svg',
-      'assets/lessons/harvester/step_02.svg',
-      'assets/lessons/harvester/step_03.svg',
-      'assets/lessons/harvester/step_04.svg',
-      'assets/lessons/harvester/step_05.svg',
-      'assets/lessons/harvester/step_06.svg',
+      'assets/lessons/harvester/step_01.json',
+      'assets/lessons/harvester/step_02.json',
+      'assets/lessons/harvester/step_03.json',
+      'assets/lessons/harvester/step_04.json',
+      'assets/lessons/harvester/step_05.json',
+      'assets/lessons/harvester/step_06.json',
     ],
     prompt: 'Нарисувай комбайн с голяма кабина и широки колела.',
     voiceText: 'Начертавай дълго тяло с кабина. Добави колелата и широкия корем. Накрая направи входа и детайлите.',
-    steps: [
-      'Начертавай корпуса.',
-      'Добави кабината.',
-      'Дорисувай колелата.',
-    ],
+    steps: ['Начертавай корпуса.', 'Добави кабината.', 'Дорисувай колелата.'],
   ),
   DrawingLesson(
     id: 51,
@@ -1278,13 +1252,13 @@ final List<DrawingLesson> lessons = [
     emoji: '🚁',
     accent: const Color(0xFF9BD7FF),
 
-    finalPreviewAsset: 'assets/lessons/helicopter/final_preview.svg',
+    finalPreviewAsset: 'assets/lessons/helicopter/final_preview.json',
     stepAssets: [
-      'assets/lessons/helicopter/step_01.svg',
-      'assets/lessons/helicopter/step_02.svg',
-      'assets/lessons/helicopter/step_03.svg',
-      'assets/lessons/helicopter/step_04.svg',
-      'assets/lessons/helicopter/step_05.svg',
+      'assets/lessons/helicopter/step_01.json',
+      'assets/lessons/helicopter/step_02.json',
+      'assets/lessons/helicopter/step_03.json',
+      'assets/lessons/helicopter/step_04.json',
+      'assets/lessons/helicopter/step_05.json',
     ],
     prompt: 'Нарисувай хеликоптер с витла, кабина и опашка.',
     voiceText: 'Начертавай малка кабина и крило. Добави витлата, опашката и стойките. Накрая линии и детайли.',
@@ -1295,7 +1269,11 @@ final List<DrawingLesson> lessons = [
     ],
   ),
   _winterLesson(
-    id: 52, slug: 'christmas_tree', title: '\u0415\u043b\u0445\u0430', emoji: '\u{1F384}', accent: const Color(0xFF67A879),
+    id: 52,
+    slug: 'christmas_tree',
+    title: '\u0415\u043b\u0445\u0430',
+    emoji: '\u{1F384}',
+    accent: const Color(0xFF67A879),
     steps: [
       '\u041e\u0447\u0435\u0440\u0442\u0430\u0439 \u043a\u043b\u043e\u043d\u0438\u0442\u0435 \u043d\u0430 \u0435\u043b\u0445\u0430\u0442\u0430.',
       '\u0414\u043e\u0431\u0430\u0432\u0438 \u0441\u0442\u044a\u0431\u043b\u043e\u0442\u043e \u0438 \u0437\u0432\u0435\u0437\u0434\u0430\u0442\u0430.',
@@ -1307,7 +1285,11 @@ final List<DrawingLesson> lessons = [
     ],
   ),
   _winterLesson(
-    id: 53, slug: 'santa', title: '\u0414\u044f\u0434\u043e \u041a\u043e\u043b\u0435\u0434\u0430', emoji: '\u{1F385}', accent: const Color(0xFFE76A62),
+    id: 53,
+    slug: 'santa',
+    title: '\u0414\u044f\u0434\u043e \u041a\u043e\u043b\u0435\u0434\u0430',
+    emoji: '\u{1F385}',
+    accent: const Color(0xFFE76A62),
     steps: [
       '\u041e\u0447\u0435\u0440\u0442\u0430\u0439 \u043b\u0438\u0446\u0435\u0442\u043e \u0438 \u0442\u044f\u043b\u043e\u0442\u043e.',
       '\u0414\u043e\u0431\u0430\u0432\u0438 \u0447\u0435\u0440\u0432\u0435\u043d\u0430\u0442\u0430 \u0448\u0430\u043f\u043a\u0430.',
@@ -1319,7 +1301,11 @@ final List<DrawingLesson> lessons = [
     ],
   ),
   _winterLesson(
-    id: 54, slug: 'snowflake', title: '\u0421\u043d\u0435\u0436\u0438\u043d\u043a\u0430', emoji: '\u{2744}\u{FE0F}', accent: const Color(0xFF70B9D9),
+    id: 54,
+    slug: 'snowflake',
+    title: '\u0421\u043d\u0435\u0436\u0438\u043d\u043a\u0430',
+    emoji: '\u{2744}\u{FE0F}',
+    accent: const Color(0xFF70B9D9),
     steps: [
       '\u041d\u0430\u0447\u0435\u0440\u0442\u0430\u0439 \u0442\u0440\u0438\u0442\u0435 \u043e\u0441\u0438.',
       '\u041e\u0444\u043e\u0440\u043c\u0438 \u0432\u044a\u0440\u0445\u043e\u0432\u0435\u0442\u0435.',
@@ -1330,7 +1316,11 @@ final List<DrawingLesson> lessons = [
     ],
   ),
   _winterLesson(
-    id: 55, slug: 'reindeer', title: '\u0415\u043b\u0435\u043d\u0447\u0435', emoji: '\u{1F98C}', accent: const Color(0xFFB8845D),
+    id: 55,
+    slug: 'reindeer',
+    title: '\u0415\u043b\u0435\u043d\u0447\u0435',
+    emoji: '\u{1F98C}',
+    accent: const Color(0xFFB8845D),
     steps: [
       '\u041e\u0447\u0435\u0440\u0442\u0430\u0439 \u0433\u043b\u0430\u0432\u0430\u0442\u0430 \u0438 \u0442\u044f\u043b\u043e\u0442\u043e.',
       '\u0414\u043e\u0431\u0430\u0432\u0438 \u0434\u044a\u043b\u0433\u0438\u0442\u0435 \u0440\u043e\u0433\u0430.',
@@ -1341,9 +1331,49 @@ final List<DrawingLesson> lessons = [
       '\u0417\u0430\u0432\u044a\u0440\u0448\u0438 \u0443\u0441\u043c\u0438\u0432\u043a\u0430\u0442\u0430 \u0438 \u0440\u0443\u043c\u0435\u043d\u0438\u043d\u0438\u0442\u0435.',
     ],
   ),
-  _winterLesson(id: 56, slug: 'ornament_ball', title: '\u0422\u043e\u043f\u043a\u0430 \u0437\u0430 \u0435\u043b\u0445\u0430', emoji: '\u{1F514}', accent: const Color(0xFFD76670), steps: ['\u041d\u0430\u0447\u0435\u0440\u0442\u0430\u0439 \u0442\u043e\u043f\u043a\u0430\u0442\u0430.', '\u0414\u043e\u0431\u0430\u0432\u0438 \u043a\u0430\u0447\u0432\u0430\u043b\u043a\u0430.', '\u041d\u0430\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0432\u044a\u043b\u043d\u0438.', '\u0414\u043e\u0431\u0430\u0432\u0438 \u0434\u0435\u043a\u043e\u0440.', '\u0414\u043e\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0431\u043b\u0435\u0441\u0442\u044f\u0449\u0438\u0442\u0435 \u0434\u0435\u0442\u0430\u0439\u043b\u0438.']),
-  _winterLesson(id: 57, slug: 'ornament_star', title: '\u0417\u0432\u0435\u0437\u0434\u0430 \u0437\u0430 \u0435\u043b\u0445\u0430', emoji: '\u{1F31F}', accent: const Color(0xFFF2C85D), steps: ['\u041e\u0447\u0435\u0440\u0442\u0430\u0439 \u043f\u0435\u0442\u0442\u0435 \u043b\u044a\u0447\u0430.', '\u041e\u0444\u043e\u0440\u043c\u0438 \u0441\u0440\u0435\u0434\u0430\u0442\u0430.', '\u0414\u043e\u0431\u0430\u0432\u0438 \u043c\u0430\u043b\u043a\u0430 \u0437\u0432\u0435\u0437\u0434\u0430.', '\u041d\u0430\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0434\u0435\u043a\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u0438\u0442\u0435 \u043b\u0438\u043d\u0438\u0438.', '\u0414\u043e\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0431\u043b\u0435\u0441\u0442\u044f\u0449\u0438\u0442\u0435 \u0442\u043e\u0447\u043a\u0438.']),
-  _winterLesson(id: 58, slug: 'candy_cane', title: '\u0417\u0430\u0445\u0430\u0440\u043d\u0430 \u0442\u0440\u044a\u0441\u0442\u0438\u0447\u043a\u0430', emoji: '\u{1F36D}', accent: const Color(0xFFD95C59), steps: ['\u041e\u0447\u0435\u0440\u0442\u0430\u0439 \u043e\u0433\u044a\u043d\u0430\u0442\u0430\u0442\u0430 \u0444\u043e\u0440\u043c\u0430.', '\u041e\u0444\u043e\u0440\u043c\u0438 \u0431\u044f\u043b\u043e\u0442\u043e \u0437\u0430\u0445\u0430\u0440\u0447\u0435.', '\u0414\u043e\u0431\u0430\u0432\u0438 \u0447\u0435\u0440\u0432\u0435\u043d\u0438\u0442\u0435 \u043b\u0435\u043d\u0442\u0438.', '\u0414\u043e\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u043e\u0449\u0435 \u043e\u0440\u043d\u0430\u043c\u0435\u043d\u0442\u0438.', '\u0417\u0430\u0432\u044a\u0440\u0448\u0438 \u0431\u043b\u0435\u0441\u0442\u044f\u0449\u0438\u0442\u0435 \u043b\u0438\u043d\u0438\u0438.']),
+  _winterLesson(
+    id: 56,
+    slug: 'ornament_ball',
+    title:
+        '\u0422\u043e\u043f\u043a\u0430 \u0437\u0430 \u0435\u043b\u0445\u0430',
+    emoji: '\u{1F514}',
+    accent: const Color(0xFFD76670),
+    steps: [
+      '\u041d\u0430\u0447\u0435\u0440\u0442\u0430\u0439 \u0442\u043e\u043f\u043a\u0430\u0442\u0430.',
+      '\u0414\u043e\u0431\u0430\u0432\u0438 \u043a\u0430\u0447\u0432\u0430\u043b\u043a\u0430.',
+      '\u041d\u0430\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0432\u044a\u043b\u043d\u0438.',
+      '\u0414\u043e\u0431\u0430\u0432\u0438 \u0434\u0435\u043a\u043e\u0440.',
+      '\u0414\u043e\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0431\u043b\u0435\u0441\u0442\u044f\u0449\u0438\u0442\u0435 \u0434\u0435\u0442\u0430\u0439\u043b\u0438.',
+    ],
+  ),
+  _winterLesson(
+    id: 57,
+    slug: 'ornament_star',
+    title: '\u0417\u0432\u0435\u0437\u0434\u0430 \u0437\u0430 \u0435\u043b\u0445\u0430',
+    emoji: '\u{1F31F}',
+    accent: const Color(0xFFF2C85D),
+    steps: [
+      '\u041e\u0447\u0435\u0440\u0442\u0430\u0439 \u043f\u0435\u0442\u0442\u0435 \u043b\u044a\u0447\u0430.',
+      '\u041e\u0444\u043e\u0440\u043c\u0438 \u0441\u0440\u0435\u0434\u0430\u0442\u0430.',
+      '\u0414\u043e\u0431\u0430\u0432\u0438 \u043c\u0430\u043b\u043a\u0430 \u0437\u0432\u0435\u0437\u0434\u0430.',
+      '\u041d\u0430\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0434\u0435\u043a\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u0438\u0442\u0435 \u043b\u0438\u043d\u0438\u0438.',
+      '\u0414\u043e\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u0431\u043b\u0435\u0441\u0442\u044f\u0449\u0438\u0442\u0435 \u0442\u043e\u0447\u043a\u0438.',
+    ],
+  ),
+  _winterLesson(
+    id: 58,
+    slug: 'candy_cane',
+    title: '\u0417\u0430\u0445\u0430\u0440\u043d\u0430 \u0442\u0440\u044a\u0441\u0442\u0438\u0447\u043a\u0430',
+    emoji: '\u{1F36D}',
+    accent: const Color(0xFFD95C59),
+    steps: [
+      '\u041e\u0447\u0435\u0440\u0442\u0430\u0439 \u043e\u0433\u044a\u043d\u0430\u0442\u0430\u0442\u0430 \u0444\u043e\u0440\u043c\u0430.',
+      '\u041e\u0444\u043e\u0440\u043c\u0438 \u0431\u044f\u043b\u043e\u0442\u043e \u0437\u0430\u0445\u0430\u0440\u0447\u0435.',
+      '\u0414\u043e\u0431\u0430\u0432\u0438 \u0447\u0435\u0440\u0432\u0435\u043d\u0438\u0442\u0435 \u043b\u0435\u043d\u0442\u0438.',
+      '\u0414\u043e\u0440\u0438\u0441\u0443\u0432\u0430\u0439 \u043e\u0449\u0435 \u043e\u0440\u043d\u0430\u043c\u0435\u043d\u0442\u0438.',
+      '\u0417\u0430\u0432\u044a\u0440\u0448\u0438 \u0431\u043b\u0435\u0441\u0442\u044f\u0449\u0438\u0442\u0435 \u043b\u0438\u043d\u0438\u0438.',
+    ],
+  ),
 ];
 
 void main() {
@@ -1379,7 +1409,10 @@ class LessonHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final categories = lessons.map((lesson) => lesson.category).toSet().toList();
+    final categories = lessons
+        .map((lesson) => lesson.category)
+        .toSet()
+        .toList();
     final columns = isTablet ? 3 : 2;
 
     return Scaffold(
@@ -1401,13 +1434,18 @@ class LessonHomePage extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(32),
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF6E8BFF), Color(0xFF8C7DF5), Color(0xFF5BC0BE)],
+                        colors: [
+                          Color(0xFF6E8BFF),
+                          Color(0xFF8C7DF5),
+                          Color(0xFF5BC0BE),
+                        ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF7C9DFF).withValues(alpha: 0.32),
+                          color: const Color(0xFF7C9DFF)
+                              .withValues(alpha: 0.32),
                           blurRadius: 24,
                           offset: const Offset(0, 16),
                         ),
@@ -1485,7 +1523,9 @@ class LessonHomePage extends StatelessWidget {
                                   Text(
                                     'Избери категория и започни страхотно рисуване.',
                                     style: TextStyle(
-                                      color: Colors.white.withValues(alpha: 0.92),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.92,
+                                      ),
                                       fontSize: isTablet ? 17 : 13,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -1518,7 +1558,11 @@ class LessonHomePage extends StatelessWidget {
                                 const SizedBox(height: 8),
                                 Row(
                                   children: const [
-                                    Icon(Icons.star_rounded, color: Color(0xFFFFE27A), size: 16),
+                                    Icon(
+                                      Icons.star_rounded,
+                                      color: Color(0xFFFFE27A),
+                                      size: 16,
+                                    ),
                                     SizedBox(width: 4),
                                     Text(
                                       'Почни сега',
@@ -1609,10 +1653,7 @@ class CategoryCard extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                Colors.white,
-                color.withValues(alpha: 0.09),
-              ],
+              colors: [Colors.white, color.withValues(alpha: 0.09)],
             ),
             border: Border.all(
               color: color.withValues(alpha: 0.18),
@@ -1664,7 +1705,10 @@ class CategoryCard extends StatelessWidget {
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: color.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(999),
@@ -1784,10 +1828,7 @@ class LessonCard extends StatelessWidget {
       duration: const Duration(milliseconds: 360),
       curve: Curves.easeOutBack,
       builder: (context, value, child) {
-        return Transform.scale(
-          scale: value,
-          child: child,
-        );
+        return Transform.scale(scale: value, child: child);
       },
       child: GestureDetector(
         onTap: () {
@@ -1823,8 +1864,9 @@ class LessonCard extends StatelessWidget {
           padding: EdgeInsets.all(isTablet ? 18 : 14),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final double imageHeight =
-                  isTablet ? 182.0 : (constraints.maxWidth > 170 ? 92.0 : 74.0);
+              final double imageHeight = isTablet
+                  ? 182.0
+                  : (constraints.maxWidth > 170 ? 92.0 : 74.0);
 
               return SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -1857,9 +1899,8 @@ class LessonCard extends StatelessWidget {
                             Positioned.fill(
                               child: Padding(
                                 padding: const EdgeInsets.all(12),
-                                child: SvgPicture.asset(
-                                  lesson.finalPreviewAsset,
-                                  fit: BoxFit.contain,
+                                child: JsonArtworkPreview(
+                                  assetPath: lesson.finalPreviewAsset,
                                   semanticsLabel: lesson.title,
                                 ),
                               ),
@@ -1882,7 +1923,9 @@ class LessonCard extends StatelessWidget {
                                 ),
                                 child: Text(
                                   lesson.emoji,
-                                  style: TextStyle(fontSize: isTablet ? 26 : 20),
+                                  style: TextStyle(
+                                    fontSize: isTablet ? 26 : 20,
+                                  ),
                                 ),
                               ),
                             ),
@@ -1892,7 +1935,10 @@ class LessonCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: accent.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(999),
@@ -2091,7 +2137,8 @@ class _LessonVisualCard extends StatefulWidget {
   State<_LessonVisualCard> createState() => _LessonVisualCardState();
 }
 
-class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProviderStateMixin {
+class _LessonVisualCardState extends State<_LessonVisualCard>
+    with TickerProviderStateMixin {
   late final AnimationController _controller;
   List<List<ParsedSvgShape>> _parsedSteps = const [];
   bool _showFinalPreview = false;
@@ -2099,12 +2146,15 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 4400))
-      ..addListener(() {
-        if (mounted) {
-          setState(() {});
-        }
-      });
+    _controller =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 4400),
+        )..addListener(() {
+          if (mounted) {
+            setState(() {});
+          }
+        });
     _loadParsedSteps();
   }
 
@@ -2132,17 +2182,21 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
     final assets = widget.lesson.stepAssets;
 
     try {
-      final cumulativeSteps = await Future.wait(assets.map(parseSvgDrawingShapesForStep));
+      final cumulativeSteps = await Future.wait(
+        assets.map(parseDrawingShapesForStep),
+      );
       final seenShapeKeys = <String>{};
-      final result = cumulativeSteps.map((shapes) {
-        final additions = <ParsedSvgShape>[];
-        for (var index = 0; index < shapes.length; index++) {
-          final shape = shapes[index];
-          final key = shape.sourceKey ?? '${shape.path.getBounds()}:$index';
-          if (seenShapeKeys.add(key)) additions.add(shape);
-        }
-        return additions;
-      }).toList(growable: false);
+      final result = cumulativeSteps
+          .map((shapes) {
+            final additions = <ParsedSvgShape>[];
+            for (var index = 0; index < shapes.length; index++) {
+              final shape = shapes[index];
+              final key = shape.sourceKey ?? '${shape.path.getBounds()}:$index';
+              if (seenShapeKeys.add(key)) additions.add(shape);
+            }
+            return additions;
+          })
+          .toList(growable: false);
 
       if (!mounted) {
         return;
@@ -2230,16 +2284,30 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
     final isTablet = MediaQuery.sizeOf(context).width >= 960;
     final canvasHeight = isTablet ? 720.0 : 460.0;
     final prompt = widget.lesson.teacherPrompts.isNotEmpty
-        ? widget.lesson.teacherPrompts[widget.currentStepIndex.clamp(0, widget.lesson.teacherPrompts.length - 1)]
-        : widget.lesson.steps[widget.currentStepIndex.clamp(0, widget.lesson.steps.length - 1)];
+        ? widget.lesson.teacherPrompts[widget.currentStepIndex.clamp(
+            0,
+            widget.lesson.teacherPrompts.length - 1,
+          )]
+        : widget.lesson.steps[widget.currentStepIndex.clamp(
+            0,
+            widget.lesson.steps.length - 1,
+          )];
 
     final completedShapes = <ParsedSvgShape>[];
     final currentShapes = _parsedSteps.isNotEmpty
-        ? _parsedSteps[widget.currentStepIndex.clamp(0, _parsedSteps.length - 1)]
+        ? _parsedSteps[widget.currentStepIndex.clamp(
+            0,
+            _parsedSteps.length - 1,
+          )]
         : const <ParsedSvgShape>[];
-    final debugText = 'Parsed steps: ${_parsedSteps.length} | Current step shapes: ${currentShapes.length}';
+    final debugText =
+        'Parsed steps: ${_parsedSteps.length} | Current step shapes: ${currentShapes.length}';
 
-    for (var i = 0; i < widget.currentStepIndex && i < _parsedSteps.length; i++) {
+    for (
+      var i = 0;
+      i < widget.currentStepIndex && i < _parsedSteps.length;
+      i++
+    ) {
       completedShapes.addAll(_parsedSteps[i]);
     }
 
@@ -2276,7 +2344,10 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFF6C8DFF).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(999),
@@ -2341,16 +2412,19 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
                           Positioned.fill(
                             child: Transform.scale(
                               scale: 0.88,
-                              child: SvgPicture.asset(
-                                widget.lesson.finalPreviewAsset,
-                                fit: BoxFit.contain,
+                              child: JsonArtworkPreview(
+                                assetPath: widget.lesson.finalPreviewAsset,
+                                semanticsLabel: widget.lesson.title,
                               ),
                             ),
                           ),
                           Positioned(
                             bottom: 28,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 12,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color(0xFF7C9DFF),
                                 borderRadius: BorderRadius.circular(999),
@@ -2389,7 +2463,11 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
                     color: Color(0xFFFFDFA8),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFB703), size: 24),
+                  child: const Icon(
+                    Icons.auto_awesome_rounded,
+                    color: Color(0xFFFFB703),
+                    size: 24,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -2405,8 +2483,7 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
               ],
             ),
           ),
-          if (widget.isCompleted)
-            const SizedBox(height: 12),
+          if (widget.isCompleted) const SizedBox(height: 12),
           if (widget.isCompleted)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -2417,7 +2494,11 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.star_rounded, color: Color(0xFFFFB703), size: 28),
+                  const Icon(
+                    Icons.star_rounded,
+                    color: Color(0xFFFFB703),
+                    size: 28,
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -2430,7 +2511,11 @@ class _LessonVisualCardState extends State<_LessonVisualCard> with TickerProvide
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Icon(Icons.sports_kabaddi_rounded, color: Color(0xFFFFB703), size: 22),
+                  const Icon(
+                    Icons.sports_kabaddi_rounded,
+                    color: Color(0xFFFFB703),
+                    size: 22,
+                  ),
                 ],
               ),
             ),
@@ -2467,7 +2552,8 @@ class _CumulativeDrawingPainter extends CustomPainter {
       return;
     }
 
-    final scale = math.min(size.width / bounds.width, size.height / bounds.height) * 0.88;
+    final scale =
+        math.min(size.width / bounds.width, size.height / bounds.height) * 0.88;
     final offset = Offset(
       (size.width - bounds.width * scale) / 2 - bounds.left * scale,
       (size.height - bounds.height * scale) / 2 - bounds.top * scale,
@@ -2478,11 +2564,17 @@ class _CumulativeDrawingPainter extends CustomPainter {
 
     for (final shape in completedShapes) {
       if (shape.fill != null) {
-        canvas.drawPath(shape.path, Paint()..color = shape.fill!);
+        _drawArtworkShadow(canvas, shape);
+        canvas.drawPath(
+          shape.path,
+          _artworkFillPaint(shape),
+        );
       }
       if (shape.strokeVisible) {
         final paint = Paint()
-          ..color = (shape.stroke ?? const Color(0xFF2B5BDA)).withValues(alpha: 0.92)
+          ..color = (shape.stroke ?? const Color(0xFF2B5BDA)).withValues(
+            alpha: 0.92 * shape.opacity,
+          )
           ..style = PaintingStyle.stroke
           ..strokeWidth = shape.strokeWidth
           ..strokeCap = StrokeCap.round
@@ -2493,18 +2585,30 @@ class _CumulativeDrawingPainter extends CustomPainter {
 
     final activeIndex = currentShapes.isEmpty
         ? 0
-        : (progress * currentShapes.length).floor().clamp(0, currentShapes.length - 1);
+        : (progress * currentShapes.length).floor().clamp(
+            0,
+            currentShapes.length - 1,
+          );
     var activePoint = Offset.zero;
     for (var index = 0; index < currentShapes.length; index++) {
       final shape = currentShapes[index];
-      final shapeProgress = (progress * currentShapes.length - index).clamp(0.0, 1.0);
+      final shapeProgress = (progress * currentShapes.length - index).clamp(
+        0.0,
+        1.0,
+      );
       if (shapeProgress >= 1 && shape.fill != null) {
-        canvas.drawPath(shape.path, Paint()..color = shape.fill!);
+        _drawArtworkShadow(canvas, shape);
+        canvas.drawPath(
+          shape.path,
+          _artworkFillPaint(shape),
+        );
       }
       final revealPath = _progressivePath(shape.path, shapeProgress);
       if (shape.strokeVisible) {
         final paint = Paint()
-          ..color = const Color(0xFF2F6CFF)
+          ..color = (shape.stroke ?? const Color(0xFF2F6CFF)).withValues(
+            alpha: shape.opacity,
+          )
           ..style = PaintingStyle.stroke
           ..strokeWidth = shape.strokeWidth
           ..strokeCap = StrokeCap.round
@@ -2518,7 +2622,9 @@ class _CumulativeDrawingPainter extends CustomPainter {
     }
 
     final brushPoint = activePoint;
-    final brushShadow = Paint()..color = Colors.orange.withValues(alpha: 0.20)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12);
+    final brushShadow = Paint()
+      ..color = Colors.orange.withValues(alpha: 0.20)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12);
     canvas.drawCircle(brushPoint, 14, brushShadow);
     canvas.drawCircle(brushPoint, 10, Paint()..color = const Color(0xFFFFB22F));
 
@@ -2562,7 +2668,10 @@ class _LessonGuideCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLastStep = currentStepIndex >= totalSteps - 1;
     final teacherPrompt = lesson.teacherPrompts.isNotEmpty
-        ? lesson.teacherPrompts[currentStepIndex.clamp(0, lesson.teacherPrompts.length - 1)]
+        ? lesson.teacherPrompts[currentStepIndex.clamp(
+            0,
+            lesson.teacherPrompts.length - 1,
+          )]
         : lesson.steps[currentStepIndex.clamp(0, lesson.steps.length - 1)];
 
     return Container(
@@ -2584,14 +2693,21 @@ class _LessonGuideCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFEDF4FF),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.record_voice_over_rounded, color: Color(0xFF7C9DFF), size: 18),
+                    Icon(
+                      Icons.record_voice_over_rounded,
+                      color: Color(0xFF7C9DFF),
+                      size: 18,
+                    ),
                     SizedBox(width: 6),
                     Text(
                       'Учител',
@@ -2606,7 +2722,10 @@ class _LessonGuideCard extends StatelessWidget {
               ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFF3C4),
                   borderRadius: BorderRadius.circular(999),
@@ -2614,7 +2733,11 @@ class _LessonGuideCard extends StatelessWidget {
                 child: Row(
                   children: [
                     for (var star = 0; star < lesson.starCount; star++)
-                      const Icon(Icons.star_rounded, color: Color(0xFFFFB703), size: 16),
+                      const Icon(
+                        Icons.star_rounded,
+                        color: Color(0xFFFFB703),
+                        size: 16,
+                      ),
                     const SizedBox(width: 4),
                     Text(
                       '${lesson.starCount}',
@@ -2640,12 +2763,19 @@ class _LessonGuideCard extends StatelessWidget {
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFEDF4FF), Color(0xFFF3F9FF), Color(0xFFEFFCF4)],
+                      colors: [
+                        Color(0xFFEDF4FF),
+                        Color(0xFFF3F9FF),
+                        Color(0xFFEFFCF4),
+                      ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: const Color(0xFFD7E7FF), width: 2),
+                    border: Border.all(
+                      color: const Color(0xFFD7E7FF),
+                      width: 2,
+                    ),
                   ),
                   child: Text(
                     '“$teacherPrompt”',
@@ -2663,7 +2793,11 @@ class _LessonGuideCard extends StatelessWidget {
           const SizedBox(height: 18),
           Row(
             children: [
-              const Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFB703), size: 20),
+              const Icon(
+                Icons.auto_awesome_rounded,
+                color: Color(0xFFFFB703),
+                size: 20,
+              ),
               const SizedBox(width: 8),
               Text(
                 'Стъпки за рисуване',
@@ -2676,87 +2810,104 @@ class _LessonGuideCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          ...lesson.steps.asMap().entries.map(
-            (entry) {
-              final index = entry.key;
-              final step = entry.value;
-              final isCurrent = index == currentStepIndex;
-              final isDone = index < currentStepIndex || (isCompleted && index == currentStepIndex);
+          ...lesson.steps.asMap().entries.map((entry) {
+            final index = entry.key;
+            final step = entry.value;
+            final isCurrent = index == currentStepIndex;
+            final isDone =
+                index < currentStepIndex ||
+                (isCompleted && index == currentStepIndex);
 
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: isCurrent ? const Color(0xFFEAF2FF) : const Color(0xFFFFFDF7),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: isCurrent ? const Color(0xFF8AA7FF) : const Color(0xFFE8EBF4),
-                    ),
-                    boxShadow: isCurrent
-                        ? [
-                            BoxShadow(
-                              color: const Color(0xFF8AA7FF).withValues(alpha: 0.18),
-                              blurRadius: 12,
-                              offset: const Offset(0, 5),
-                            ),
-                          ]
-                        : null,
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: isCurrent
+                      ? const Color(0xFFEAF2FF)
+                      : const Color(0xFFFFFDF7),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: isCurrent
+                        ? const Color(0xFF8AA7FF)
+                        : const Color(0xFFE8EBF4),
                   ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 28,
-                        height: 28,
-                        margin: const EdgeInsets.only(top: 2),
-                        decoration: BoxDecoration(
-                          color: isDone ? const Color(0xFF7C9DFF) : isCurrent ? const Color(0xFFB9C9FF) : const Color(0xFFE5EAF8),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Center(
-                          child: Text(
-                            isDone ? '✓' : '${index + 1}',
-                            style: TextStyle(
-                              color: isDone || isCurrent ? Colors.white : const Color(0xFF7182A7),
-                              fontWeight: FontWeight.w800,
-                              fontSize: 12,
-                            ),
+                  boxShadow: isCurrent
+                      ? [
+                          BoxShadow(
+                            color: const Color(0xFF8AA7FF)
+                                .withValues(alpha: 0.18),
+                            blurRadius: 12,
+                            offset: const Offset(0, 5),
                           ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          step,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            height: 1.5,
-                            color: Color(0xFF26314D),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                        ]
+                      : null,
                 ),
-              );
-            },
-          ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 28,
+                      height: 28,
+                      margin: const EdgeInsets.only(top: 2),
+                      decoration: BoxDecoration(
+                        color: isDone
+                            ? const Color(0xFF7C9DFF)
+                            : isCurrent
+                            ? const Color(0xFFB9C9FF)
+                            : const Color(0xFFE5EAF8),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Text(
+                          isDone ? '✓' : '${index + 1}',
+                          style: TextStyle(
+                            color: isDone || isCurrent
+                                ? Colors.white
+                                : const Color(0xFF7182A7),
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        step,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          height: 1.5,
+                          color: Color(0xFF26314D),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }),
           const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
                 child: ElevatedButton.icon(
-              onPressed: onRepeatOrRestart,
-              icon: Icon(isCompleted ? Icons.restart_alt_rounded : Icons.replay_rounded),
-              label: Text(isCompleted ? 'Отново' : 'Повтори стъпка'),
+                  onPressed: onRepeatOrRestart,
+                  icon: Icon(
+                    isCompleted
+                        ? Icons.restart_alt_rounded
+                        : Icons.replay_rounded,
+                  ),
+                  label: Text(isCompleted ? 'Отново' : 'Повтори стъпка'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFEBF1FF),
                     foregroundColor: const Color(0xFF32456E),
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
                 ),
               ),
@@ -2764,13 +2915,19 @@ class _LessonGuideCard extends StatelessWidget {
               Expanded(
                 child: ElevatedButton.icon(
                   onPressed: isCompleted ? null : onNextStep,
-                  icon: Icon(isLastStep ? Icons.check_rounded : Icons.arrow_forward_rounded),
+                  icon: Icon(
+                    isLastStep
+                        ? Icons.check_rounded
+                        : Icons.arrow_forward_rounded,
+                  ),
                   label: Text(isLastStep ? 'Готово' : 'Следваща'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF7C9DFF),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
                 ),
               ),
@@ -2905,25 +3062,208 @@ class ParsedSvgShape {
   const ParsedSvgShape({
     required this.path,
     required this.fill,
+    this.fillGradient,
     required this.stroke,
     this.strokeWidth = 7,
     this.strokeVisible = true,
+    this.opacity = 1,
     this.sourceKey,
   });
 
   final Path path;
   final Color? fill;
+  final List<Color>? fillGradient;
   final Color? stroke;
   final double strokeWidth;
   final bool strokeVisible;
+  final double opacity;
   final String? sourceKey;
+}
+
+class JsonArtworkData {
+  const JsonArtworkData({
+    required this.width,
+    required this.height,
+    required this.background,
+    required this.shapes,
+  });
+
+  final double width;
+  final double height;
+  final Color? background;
+  final List<ParsedSvgShape> shapes;
+}
+
+final Map<String, Future<JsonArtworkData>> _artworkCache = {};
+
+Future<JsonArtworkData> loadJsonArtwork(String assetPath) {
+  return _artworkCache.putIfAbsent(assetPath, () async {
+    final decoded = jsonDecode(await rootBundle.loadString(assetPath));
+    if (decoded is! Map<String, dynamic>) {
+      throw FormatException('Drawing asset must be a JSON object: $assetPath');
+    }
+    final viewBox = decoded['viewBox'] is Map<String, dynamic>
+        ? decoded['viewBox'] as Map<String, dynamic>
+        : const <String, dynamic>{};
+    final rawShapes = decoded['shapes'];
+    if (rawShapes is! List) {
+      throw FormatException('Drawing asset has no shapes list: $assetPath');
+    }
+    final shapes = <ParsedSvgShape>[];
+    for (final rawShape in rawShapes) {
+      if (rawShape is! Map<String, dynamic>) continue;
+      final pathData = rawShape['path'];
+      if (pathData is! String || pathData.trim().isEmpty) continue;
+      final path = parseSvgPathData(pathData);
+      if (path.getBounds().isEmpty) continue;
+      shapes.add(
+        ParsedSvgShape(
+          path: path,
+          fill: _parseDrawingColor(rawShape['fill'] as String?),
+          fillGradient: (rawShape['fillGradient'] as List?)
+              ?.whereType<String>()
+              .map(_parseDrawingColor)
+              .whereType<Color>()
+              .toList(growable: false),
+          stroke: _parseDrawingColor(rawShape['stroke'] as String?),
+          strokeWidth: (rawShape['strokeWidth'] as num?)?.toDouble() ?? 7,
+          strokeVisible:
+              rawShape['strokeVisible'] as bool? ?? rawShape['stroke'] != null,
+          opacity: ((rawShape['opacity'] as num?)?.toDouble() ?? 1).clamp(
+            0.0,
+            1.0,
+          ),
+          sourceKey: pathData.trim(),
+        ),
+      );
+    }
+    return JsonArtworkData(
+      width: (viewBox['width'] as num?)?.toDouble() ?? 512,
+      height: (viewBox['height'] as num?)?.toDouble() ?? 512,
+      background: _parseDrawingColor(decoded['background'] as String?),
+      shapes: List<ParsedSvgShape>.unmodifiable(shapes),
+    );
+  });
+}
+
+class JsonArtworkPreview extends StatelessWidget {
+  const JsonArtworkPreview({
+    super.key,
+    required this.assetPath,
+    this.semanticsLabel,
+  });
+
+  final String assetPath;
+  final String? semanticsLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<JsonArtworkData>(
+      future: loadJsonArtwork(assetPath),
+      builder: (context, snapshot) {
+        final artwork = snapshot.data;
+        if (artwork == null) return const SizedBox.expand();
+        return Semantics(
+          label: semanticsLabel,
+          image: true,
+          child: CustomPaint(
+            painter: _StaticArtworkPainter(artwork),
+            child: const SizedBox.expand(),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _StaticArtworkPainter extends CustomPainter {
+  const _StaticArtworkPainter(this.artwork);
+
+  final JsonArtworkData artwork;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (artwork.background != null) {
+      canvas.drawRect(Offset.zero & size, Paint()..color = artwork.background!);
+    }
+    if (artwork.shapes.isEmpty || artwork.width <= 0 || artwork.height <= 0)
+      return;
+    final scale = math.min(
+      size.width / artwork.width,
+      size.height / artwork.height,
+    );
+    canvas.save();
+    canvas.translate(
+      (size.width - artwork.width * scale) / 2,
+      (size.height - artwork.height * scale) / 2,
+    );
+    canvas.scale(scale);
+    for (final shape in artwork.shapes) {
+      if (shape.fill != null) {
+        _drawArtworkShadow(canvas, shape);
+        canvas.drawPath(
+          shape.path,
+          _artworkFillPaint(shape),
+        );
+      }
+      if (shape.strokeVisible && shape.stroke != null) {
+        canvas.drawPath(
+          shape.path,
+          Paint()
+            ..color = shape.stroke!.withValues(alpha: shape.opacity)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = shape.strokeWidth
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round,
+        );
+      }
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _StaticArtworkPainter oldDelegate) =>
+      oldDelegate.artwork != artwork;
+}
+
+Paint _artworkFillPaint(ParsedSvgShape shape) {
+  final gradient = shape.fillGradient;
+  if (gradient != null && gradient.length >= 2) {
+    final colors = gradient.length == 2 && shape.fill != null
+        ? <Color>[gradient.first, shape.fill!, gradient.last]
+        : gradient;
+    return Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: colors
+            .map((color) => color.withValues(alpha: shape.opacity))
+            .toList(growable: false),
+        stops: colors.length == 3 ? const <double>[0, 0.46, 1] : null,
+      ).createShader(shape.path.getBounds());
+  }
+  return Paint()..color = shape.fill!.withValues(alpha: shape.opacity);
+}
+
+void _drawArtworkShadow(Canvas canvas, ParsedSvgShape shape) {
+  final bounds = shape.path.getBounds();
+  if (bounds.width * bounds.height < 5000) return;
+  canvas.save();
+  canvas.translate(1, 3);
+  canvas.drawPath(
+    shape.path,
+    Paint()..color = const Color(0xFF563C32).withValues(alpha: 0.13 * shape.opacity),
+  );
+  canvas.restore();
 }
 
 Path _parseSvgPathData(String data) => parseSvgPathData(data);
 
 Path parseSvgPathData(String data) {
   final path = Path();
-  final commandMatcher = RegExp(r'[A-Za-z]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?');
+  final commandMatcher = RegExp(
+    r'[A-Za-z]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?',
+  );
   final matches = commandMatcher.allMatches(data).toList();
 
   if (matches.isEmpty) {
@@ -3037,7 +3377,11 @@ Path parseSvgPathData(String data) {
           final y2 = relative ? currentY + values[i + 1] : values[i + 1];
           final x = relative ? currentX + values[i + 2] : values[i + 2];
           final y = relative ? currentY + values[i + 3] : values[i + 3];
-          final reflected = _reflectPreviousControl(lastCubicControl, currentX, currentY);
+          final reflected = _reflectPreviousControl(
+            lastCubicControl,
+            currentX,
+            currentY,
+          );
           path.cubicTo(reflected.dx, reflected.dy, x2, y2, x, y);
           lastCubicControl = Offset(x2, y2);
           lastQuadraticControl = null;
@@ -3062,7 +3406,11 @@ Path parseSvgPathData(String data) {
         for (var i = 0; i < values.length; i += 2) {
           final x = relative ? currentX + values[i] : values[i];
           final y = relative ? currentY + values[i + 1] : values[i + 1];
-          final reflected = _reflectPreviousControl(lastQuadraticControl, currentX, currentY);
+          final reflected = _reflectPreviousControl(
+            lastQuadraticControl,
+            currentX,
+            currentY,
+          );
           path.quadraticBezierTo(reflected.dx, reflected.dy, x, y);
           lastQuadraticControl = Offset(reflected.dx, reflected.dy);
           lastCubicControl = null;
@@ -3119,7 +3467,11 @@ Path parseSvgPathData(String data) {
   return path;
 }
 
-Offset _reflectPreviousControl(Offset? previousControl, double currentX, double currentY) {
+Offset _reflectPreviousControl(
+  Offset? previousControl,
+  double currentX,
+  double currentY,
+) {
   if (previousControl == null) {
     return Offset(currentX, currentY);
   }
@@ -3147,7 +3499,10 @@ Path _progressivePath(Path original, double progress) {
     return original;
   }
 
-  final totalLength = metrics.fold<double>(0, (sum, metric) => sum + metric.length);
+  final totalLength = metrics.fold<double>(
+    0,
+    (sum, metric) => sum + metric.length,
+  );
   if (totalLength <= 0) {
     return original;
   }
@@ -3159,7 +3514,10 @@ Path _progressivePath(Path original, double progress) {
   for (final metric in metrics) {
     final segmentLength = metric.length;
     if (travelled + segmentLength >= targetLength) {
-      reveal.addPath(metric.extractPath(0, targetLength - travelled), Offset.zero);
+      reveal.addPath(
+        metric.extractPath(0, targetLength - travelled),
+        Offset.zero,
+      );
       break;
     }
     reveal.addPath(metric.extractPath(0, segmentLength), Offset.zero);
@@ -3175,7 +3533,10 @@ Offset _pathPointAtProgress(Path original, double progress) {
     return Offset.zero;
   }
 
-  final totalLength = metrics.fold<double>(0, (sum, metric) => sum + metric.length);
+  final totalLength = metrics.fold<double>(
+    0,
+    (sum, metric) => sum + metric.length,
+  );
   if (totalLength <= 0) {
     return original.getBounds().center;
   }
@@ -3196,12 +3557,15 @@ Offset _pathPointAtProgress(Path original, double progress) {
   }
 
   final lastMetric = metrics.last;
-  final samplePath = lastMetric.extractPath(lastMetric.length - 1, lastMetric.length);
+  final samplePath = lastMetric.extractPath(
+    lastMetric.length - 1,
+    lastMetric.length,
+  );
   final bounds = samplePath.getBounds();
   return bounds.isEmpty ? Offset.zero : bounds.center;
 }
 
-Color? _parseSvgColor(String? colorValue) {
+Color? _parseDrawingColor(String? colorValue) {
   if (colorValue == null || colorValue == 'none') {
     return null;
   }
@@ -3225,94 +3589,15 @@ Color? _parseSvgColor(String? colorValue) {
   }
 }
 
-String? _inheritedSvgAttribute(XmlElement element, String name) {
-  XmlElement? current = element;
-  while (current != null) {
-    final value = current.getAttribute(name);
-    if (value != null) return value;
-    current = current.parentElement;
-  }
-  return null;
+Future<List<ParsedSvgShape>> parseDrawingShapesForStep(String assetPath) async {
+  return (await loadJsonArtwork(assetPath)).shapes;
 }
 
-bool _svgStrokeIsVisible(XmlElement element) {
-  return _inheritedSvgAttribute(element, 'stroke')?.toLowerCase() != 'none';
-}
-
-Future<List<ParsedSvgShape>> parseSvgDrawingShapesForStep(String assetPath) async {
-  final normalizedAssetPath = normalizeAssetPath(assetPath);
-  String rawSvg;
-  try {
-    rawSvg = await rootBundle.loadString(normalizedAssetPath);
-  } catch (_) {
-    final fallback = await readTextFromProjectFile(assetPath);
-    if (fallback == null || fallback.isEmpty) {
-      return const <ParsedSvgShape>[];
-    }
-    rawSvg = fallback;
-  }
-
-  try {
-    final document = XmlDocument.parse(rawSvg);
-    final shapes = <ParsedSvgShape>[];
-
-    for (final element in document.descendants.whereType<XmlElement>()) {
-      final d = element.getAttribute('d');
-      if (d != null && d.trim().isNotEmpty) {
-        final path = _parseSvgPathData(d);
-        if (!path.getBounds().isEmpty) {
-          shapes.add(
-            ParsedSvgShape(
-              path: path,
-              fill: _parseSvgColor(_inheritedSvgAttribute(element, 'fill')),
-              stroke: _parseSvgColor(_inheritedSvgAttribute(element, 'stroke')),
-              strokeWidth: double.tryParse(_inheritedSvgAttribute(element, 'stroke-width') ?? '') ?? 7,
-              strokeVisible: _svgStrokeIsVisible(element),
-              sourceKey: d.trim(),
-            ),
-          );
-        }
-        continue;
-      }
-
-      final cx = double.tryParse(element.getAttribute('cx') ?? '');
-      final cy = double.tryParse(element.getAttribute('cy') ?? '');
-      final rx = double.tryParse(element.getAttribute('rx') ?? '');
-      final ry = double.tryParse(element.getAttribute('ry') ?? '');
-      final r = double.tryParse(element.getAttribute('r') ?? '');
-
-      if (element.name.local == 'circle' && r != null && cx != null && cy != null) {
-        final path = Path()..addOval(Rect.fromCenter(center: Offset(cx, cy), width: r * 2, height: r * 2));
-        shapes.add(ParsedSvgShape(path: path, fill: _parseSvgColor(_inheritedSvgAttribute(element, 'fill')), stroke: _parseSvgColor(_inheritedSvgAttribute(element, 'stroke')), strokeWidth: double.tryParse(_inheritedSvgAttribute(element, 'stroke-width') ?? '') ?? 7, strokeVisible: _svgStrokeIsVisible(element), sourceKey: 'circle:$cx:$cy:$r'));
-        continue;
-      }
-
-      if (element.name.local == 'ellipse' && rx != null && ry != null && cx != null && cy != null) {
-        final path = Path()..addOval(Rect.fromCenter(center: Offset(cx, cy), width: rx * 2, height: ry * 2));
-        shapes.add(ParsedSvgShape(path: path, fill: _parseSvgColor(_inheritedSvgAttribute(element, 'fill')), stroke: _parseSvgColor(_inheritedSvgAttribute(element, 'stroke')), strokeWidth: double.tryParse(_inheritedSvgAttribute(element, 'stroke-width') ?? '') ?? 7, strokeVisible: _svgStrokeIsVisible(element), sourceKey: 'ellipse:$cx:$cy:$rx:$ry'));
-        continue;
-      }
-
-      if (element.name.local == 'line') {
-        final x1 = double.tryParse(element.getAttribute('x1') ?? '');
-        final y1 = double.tryParse(element.getAttribute('y1') ?? '');
-        final x2 = double.tryParse(element.getAttribute('x2') ?? '');
-        final y2 = double.tryParse(element.getAttribute('y2') ?? '');
-        if (x1 != null && y1 != null && x2 != null && y2 != null) {
-          final path = Path()
-            ..moveTo(x1, y1)
-            ..lineTo(x2, y2);
-          shapes.add(ParsedSvgShape(path: path, fill: _parseSvgColor(_inheritedSvgAttribute(element, 'fill')), stroke: _parseSvgColor(_inheritedSvgAttribute(element, 'stroke')), strokeWidth: double.tryParse(_inheritedSvgAttribute(element, 'stroke-width') ?? '') ?? 7, strokeVisible: _svgStrokeIsVisible(element), sourceKey: 'line:$x1:$y1:$x2:$y2'));
-        }
-      }
-    }
-
-    return shapes;
-  } catch (e, stack) {
-    debugPrint('Unable to parse drawing SVG $assetPath: $e\n$stack');
-    rethrow;
-  }
-}
+@Deprecated(
+  'Drawing lesson data is stored as JSON; use parseDrawingShapesForStep.',
+)
+Future<List<ParsedSvgShape>> parseSvgDrawingShapesForStep(String assetPath) =>
+    parseDrawingShapesForStep(assetPath);
 
 class _ContourRevealPainter extends CustomPainter {
   const _ContourRevealPainter({
@@ -3339,7 +3624,10 @@ class _ContourRevealPainter extends CustomPainter {
       return;
     }
 
-    final scale = math.min(size.width / bounds.width, size.height / bounds.height);
+    final scale = math.min(
+      size.width / bounds.width,
+      size.height / bounds.height,
+    );
     final offset = Offset(
       (size.width - bounds.width * scale) / 2 - bounds.left * scale,
       (size.height - bounds.height * scale) / 2 - bounds.top * scale,
@@ -3372,7 +3660,8 @@ class _ContourRevealPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ContourRevealPainter oldDelegate) {
-    return oldDelegate.progress != progress || oldDelegate.shapes.length != shapes.length;
+    return oldDelegate.progress != progress ||
+        oldDelegate.shapes.length != shapes.length;
   }
 }
 
@@ -3400,66 +3689,417 @@ const _vegetableStageText = <String>[
 ];
 
 const Map<String, List<String>> _drawingStageText = {
-  'cat': ['Нарисувай закръгленото тяло и предните лапички.', 'Добави извита опашка отстрани.', 'Очерти голямата глава и двете остри уши.', 'Оцвети вътрешността на ушите и добави меките шарки.', 'Нарисувай големите очи, нослето, муцунката и мустачките.', 'Довърши гърдите и малките линии по лапичките.'],
-  'dog': ['Нарисувай седналото тяло и задните лапички.', 'Добави извита опашка отстрани.', 'Оформи дългите клепнали уши.', 'Очерти голямата кръгла глава.', 'Добави широката светла муцунка.', 'Нарисувай очите, веждите, големия нос и усмивката.', 'Довърши нашийника и линиите по предните лапи.'],
-  'bunny': ['Нарисувай седналото тяло и задните лапи.', 'Очерти главата и двете дълги уши.', 'Оцвети вътрешността на ушите.', 'Добави очите и румените бузки.', 'Нарисувай нослето, усмивката и мустачките.', 'Оформи предните лапи и пухкавата опашка.', 'Добави меките линии по ушите.', 'Довърши лапичките и детайлите по козината.'],
-  'elephant': ['Очерти кръглата глава и извивката на хобота.', 'Добави двете големи уши.', 'Нарисувай седналото тяло.', 'Оформи предните крака и страничните лапи.', 'Оцвети ушите и добави големите очи.', 'Нарисувай усмивката, гънките и румените бузки.', 'Добави веждите и фините линии по лицето.', 'Довърши пръстчетата и малкото цвете.'],
-  'animal': ['Начертай тялото.', 'Добави главата и ушите.', 'Оформи муцунката и очите.', 'Добави носа и опашката.', 'Довърши козината и усмивката.'],
-  'fish': ['Очерти оранжевото тяло на рибката.', 'Добави широката опашка.', 'Нарисувай горната и долните перки.', 'Оформи двете бели ленти.', 'Добави голямото око, бузката и устата.', 'Подчертай черните контури на лентите.', 'Добави светлите отблясъци по тялото.', 'Нарисувай мехурчетата и малките сърца.'],
-  'penguin': ['Очерти тялото на пингвина.', 'Добави светлото коремче.', 'Нарисувай двете широки крилца.', 'Оформи белите очи и тъмните зеници.', 'Добави оранжевото човче.', 'Нарисувай двете крачета.', 'Добави топлото шалче.', 'Довърши веждите и перата по коремчето.'],
-  'butterfly': ['Очерти големите симетрични крила.', 'Добави цветните шарки по крилата.', 'Нарисувай тялото на пеперудата.', 'Добави двете извити антени.', 'Оформи кръглите петънца по крилата.', 'Довърши фините линии и шарки.'],
-  'fox': ['Очерти овалното тяло.', 'Добави главата, ушите и опашката.', 'Нарисувай светлите петна по лицето и гърдите.', 'Добави очите, нослето, усмивката и предните лапи.', 'Оформи белия връх на опашката и пухкавите линии.', 'Довърши цветовете и малките детайли.'],
+  'cat': [
+    'Нарисувай закръгленото тяло и предните лапички.',
+    'Добави извита опашка отстрани.',
+    'Очерти голямата глава и двете остри уши.',
+    'Оцвети вътрешността на ушите и добави меките шарки.',
+    'Нарисувай големите очи, нослето, муцунката и мустачките.',
+    'Довърши гърдите и малките линии по лапичките.',
+  ],
+  'dog': [
+    'Нарисувай седналото тяло и задните лапички.',
+    'Добави извита опашка отстрани.',
+    'Оформи дългите клепнали уши.',
+    'Очерти голямата кръгла глава.',
+    'Добави широката светла муцунка.',
+    'Нарисувай очите, веждите, големия нос и усмивката.',
+    'Довърши нашийника и линиите по предните лапи.',
+  ],
+  'bunny': [
+    'Нарисувай седналото тяло и задните лапи.',
+    'Очерти главата и двете дълги уши.',
+    'Оцвети вътрешността на ушите.',
+    'Добави очите и румените бузки.',
+    'Нарисувай нослето, усмивката и мустачките.',
+    'Оформи предните лапи и пухкавата опашка.',
+    'Добави меките линии по ушите.',
+    'Довърши лапичките и детайлите по козината.',
+  ],
+  'elephant': [
+    'Очерти кръглата глава и извивката на хобота.',
+    'Добави двете големи уши.',
+    'Нарисувай седналото тяло.',
+    'Оформи предните крака и страничните лапи.',
+    'Оцвети ушите и добави големите очи.',
+    'Нарисувай усмивката, гънките и румените бузки.',
+    'Добави веждите и фините линии по лицето.',
+    'Довърши пръстчетата и малкото цвете.',
+  ],
+  'animal': [
+    'Начертай тялото.',
+    'Добави главата и ушите.',
+    'Оформи муцунката и очите.',
+    'Добави носа и опашката.',
+    'Довърши козината и усмивката.',
+  ],
+  'fish': [
+    'Очерти оранжевото тяло на рибката.',
+    'Добави широката опашка.',
+    'Нарисувай горната и долните перки.',
+    'Оформи двете бели ленти.',
+    'Добави голямото око, бузката и устата.',
+    'Подчертай черните контури на лентите.',
+    'Добави светлите отблясъци по тялото.',
+    'Нарисувай мехурчетата и малките сърца.',
+  ],
+  'penguin': [
+    'Очерти тялото на пингвина.',
+    'Добави светлото коремче.',
+    'Нарисувай двете широки крилца.',
+    'Оформи белите очи и тъмните зеници.',
+    'Добави оранжевото човче.',
+    'Нарисувай двете крачета.',
+    'Добави топлото шалче.',
+    'Довърши веждите и перата по коремчето.',
+  ],
+  'butterfly': [
+    'Очерти големите симетрични крила.',
+    'Добави цветните шарки по крилата.',
+    'Нарисувай тялото на пеперудата.',
+    'Добави двете извити антени.',
+    'Оформи кръглите петънца по крилата.',
+    'Довърши фините линии и шарки.',
+  ],
+  'fox': [
+    'Очерти овалното тяло.',
+    'Добави главата, ушите и опашката.',
+    'Нарисувай светлите петна по лицето и гърдите.',
+    'Добави очите, нослето, усмивката и предните лапи.',
+    'Оформи белия връх на опашката и пухкавите линии.',
+    'Довърши цветовете и малките детайли.',
+  ],
   'car': _carStageText,
-  'truck': ['Начертай дългия корпус и кабината.', 'Добави големите колела.', 'Оформи стъклата на кабината.', 'Добави товарната част и страничните детайли.', 'Начертай бронята и долната линия.', 'Довърши фаровете и кантовете.'],
-  'van': ['Начертай корпуса на буса.', 'Добави колелата.', 'Оформи предното и страничните стъкла.', 'Добави вратите и страничната линия.', 'Начертай бронята и праговете.', 'Довърши дръжките и фаровете.'],
-  'tractor': ['Начертай корпуса и високата кабина.', 'Добави голямото задно и малкото предно колело.', 'Оформи стъклото на кабината.', 'Добави декоративната линия по корпуса.', 'Начертай линията под колелата.', 'Довърши фаровете и детайлите на кабината.'],
-  'firetruck': ['Начертай каросерията и кабината.', 'Добави колелата.', 'Оформи прозорците на кабината.', 'Добави стълбата и сигналната лампа.', 'Начертай бронята и долната линия.', 'Довърши светлините и стъпалата.'],
-  'police': ['Начертай корпуса на патрулната кола.', 'Добави колелата.', 'Оформи стъклата.', 'Добави маяка на покрива и сините отличителни части.', 'Начертай бронята и долния кант.', 'Довърши фаровете и дребните знаци.'],
-  'boat': ['Начертай корпуса на лодката.', 'Добави кабината, мачтата и платното.', 'Начертай вълните под лодката.', 'Оформи прозорците на кабината.', 'Довърши парапетите и въжетата.'],
-  'helicopter': ['Начертай кабината на хеликоптера.', 'Добави опашката и малкото задно витло.', 'Оформи прозореца и колесника.', 'Начертай голямото витло отгоре.', 'Довърши линиите по корпуса.'],
-  'drill': ['Начертай корпуса на бормашината.', 'Добави страничната ръкохватка и долната дръжка.', 'Оформи свредлото и върха му.', 'Добави отворите за охлаждане.', 'Довърши бутона и детайлите на дръжката.'],
-  'mixer': ['Начертай основата на бетоновоза.', 'Добави големия въртящ се барабан.', 'Оформи колелата и кабината.', 'Добави спиралните линии по барабана.', 'Довърши улея и светлините.'],
-  'harvester': ['Начертай дългия корпус и кабината.', 'Добави големите колела.', 'Оформи стъклата и житния хедер.', 'Добави декоративната линия по корпуса.', 'Начертай линията под колелата.', 'Довърши фаровете и малките детайли.'],
+  'truck': [
+    'Начертай дългия корпус и кабината.',
+    'Добави големите колела.',
+    'Оформи стъклата на кабината.',
+    'Добави товарната част и страничните детайли.',
+    'Начертай бронята и долната линия.',
+    'Довърши фаровете и кантовете.',
+  ],
+  'van': [
+    'Начертай корпуса на буса.',
+    'Добави колелата.',
+    'Оформи предното и страничните стъкла.',
+    'Добави вратите и страничната линия.',
+    'Начертай бронята и праговете.',
+    'Довърши дръжките и фаровете.',
+  ],
+  'tractor': [
+    'Начертай корпуса и високата кабина.',
+    'Добави голямото задно и малкото предно колело.',
+    'Оформи стъклото на кабината.',
+    'Добави декоративната линия по корпуса.',
+    'Начертай линията под колелата.',
+    'Довърши фаровете и детайлите на кабината.',
+  ],
+  'firetruck': [
+    'Начертай каросерията и кабината.',
+    'Добави колелата.',
+    'Оформи прозорците на кабината.',
+    'Добави стълбата и сигналната лампа.',
+    'Начертай бронята и долната линия.',
+    'Довърши светлините и стъпалата.',
+  ],
+  'police': [
+    'Начертай корпуса на патрулната кола.',
+    'Добави колелата.',
+    'Оформи стъклата.',
+    'Добави маяка на покрива и сините отличителни части.',
+    'Начертай бронята и долния кант.',
+    'Довърши фаровете и дребните знаци.',
+  ],
+  'boat': [
+    'Начертай корпуса на лодката.',
+    'Добави кабината, мачтата и платното.',
+    'Начертай вълните под лодката.',
+    'Оформи прозорците на кабината.',
+    'Довърши парапетите и въжетата.',
+  ],
+  'helicopter': [
+    'Начертай кабината на хеликоптера.',
+    'Добави опашката и малкото задно витло.',
+    'Оформи прозореца и колесника.',
+    'Начертай голямото витло отгоре.',
+    'Довърши линиите по корпуса.',
+  ],
+  'drill': [
+    'Начертай корпуса на бормашината.',
+    'Добави страничната ръкохватка и долната дръжка.',
+    'Оформи свредлото и върха му.',
+    'Добави отворите за охлаждане.',
+    'Довърши бутона и детайлите на дръжката.',
+  ],
+  'mixer': [
+    'Начертай основата на бетоновоза.',
+    'Добави големия въртящ се барабан.',
+    'Оформи колелата и кабината.',
+    'Добави спиралните линии по барабана.',
+    'Довърши улея и светлините.',
+  ],
+  'harvester': [
+    'Начертай дългия корпус и кабината.',
+    'Добави големите колела.',
+    'Оформи стъклата и житния хедер.',
+    'Добави декоративната линия по корпуса.',
+    'Начертай линията под колелата.',
+    'Довърши фаровете и малките детайли.',
+  ],
   'vehicle': _carStageText,
-  'house': ['Начертай стените и основната форма на къщата.', 'Добави скатния покрив и комина.', 'Оформи двата прозореца.', 'Добави входната врата и кръглия тавански прозорец.', 'Начертай цветните сандъчета и пътеката.', 'Добави дървото, оградата и последните детайли.'],
-  'small_house': ['Начертай стените на малката къща.', 'Добави заобления покрив и комина.', 'Оформи кръглия прозорец и вратата.', 'Добави страничните прозорци.', 'Начертай цветята и лампичките.', 'Добави дървото и пътеката.'],
-  'villa': ['Начертай двете нива на вилата.', 'Добави широкия покрив и комина.', 'Оформи големите прозорци.', 'Добави входа, балкона и колоните.', 'Начертай прозорците на горния етаж.', 'Добави двете дървета и фините линии.'],
-  'playground': ['Начертай основата и двете кули.', 'Добави покрива на кулата и флагчето.', 'Оформи пързалката.', 'Добави стъпалата и малката врата.', 'Довърши линията на земята.'],
-  'sun_house': ['Начертай стените и покрива на къщата.', 'Добави вратата и прозорците.', 'Оформи покривните линии и пътеката.', 'Добави слънцето и лъчите му.', 'Начертай тревата под къщата.', 'Довърши пътеката и малкото цвете.'],
-  'snowman': ['Начертай трите снежни топки.', 'Добави шапката и морковения нос.', 'Оформи очите и усмивката.', 'Добави шала и краищата му.', 'Довърши копчетата и ръцете от клонки.'],
-  'school': ['Начертай основната сграда.', 'Добави покривната част.', 'Оформи прозорците и входа.', 'Добави часовника и циферблата.', 'Начертай основата и алеята.', 'Довърши малките детайли около сградата.'],
-  'castle': ['Начертай стените и назъбените кули.', 'Добави островърхите покриви на кулите.', 'Оформи голямата порта и прозорците.', 'Начертай тревата пред замъка.', 'Добави основната линия под замъка.', 'Довърши малките декоративни акценти.'],
-  'bakery': ['Начертай стените и покрива на пекарната.', 'Оформи прозорците и вратата.', 'Добави кантовете на покрива и первазите.', 'Начертай раираната тента и табелата.', 'Добави основната линия под сградата.', 'Довърши малките детайли около витрината.'],
-  'tower': ['Начертай високото тяло на кулата.', 'Добави покрития връх.', 'Оформи прозорците по етажите.', 'Добави часовника и стрелките.', 'Начертай основната линия под кулата.', 'Довърши малките детайли около нея.'],
-  'apartment': ['Начертай високия корпус на блока.', 'Добави горната част на сградата.', 'Оформи прозорците по етажите.', 'Добави балконите.', 'Начертай основата и входа.', 'Довърши парапетите и детайлите.'],
-  'robot': ['Начертай главата и тялото на робота.', 'Добави антената и лампичката.', 'Оформи очите и усмивката.', 'Добави ръцете и бутоните.', 'Довърши краката и централния бутон.'],
+  'house': [
+    'Начертай стените и основната форма на къщата.',
+    'Добави скатния покрив и комина.',
+    'Оформи двата прозореца.',
+    'Добави входната врата и кръглия тавански прозорец.',
+    'Начертай цветните сандъчета и пътеката.',
+    'Добави дървото, оградата и последните детайли.',
+  ],
+  'small_house': [
+    'Начертай стените на малката къща.',
+    'Добави заобления покрив и комина.',
+    'Оформи кръглия прозорец и вратата.',
+    'Добави страничните прозорци.',
+    'Начертай цветята и лампичките.',
+    'Добави дървото и пътеката.',
+  ],
+  'villa': [
+    'Начертай двете нива на вилата.',
+    'Добави широкия покрив и комина.',
+    'Оформи големите прозорци.',
+    'Добави входа, балкона и колоните.',
+    'Начертай прозорците на горния етаж.',
+    'Добави двете дървета и фините линии.',
+  ],
+  'playground': [
+    'Начертай основата и двете кули.',
+    'Добави покрива на кулата и флагчето.',
+    'Оформи пързалката.',
+    'Добави стъпалата и малката врата.',
+    'Довърши линията на земята.',
+  ],
+  'sun_house': [
+    'Начертай стените и покрива на къщата.',
+    'Добави вратата и прозорците.',
+    'Оформи покривните линии и пътеката.',
+    'Добави слънцето и лъчите му.',
+    'Начертай тревата под къщата.',
+    'Довърши пътеката и малкото цвете.',
+  ],
+  'snowman': [
+    'Начертай трите снежни топки.',
+    'Добави шапката и морковения нос.',
+    'Оформи очите и усмивката.',
+    'Добави шала и краищата му.',
+    'Довърши копчетата и ръцете от клонки.',
+  ],
+  'school': [
+    'Начертай основната сграда.',
+    'Добави покривната част.',
+    'Оформи прозорците и входа.',
+    'Добави часовника и циферблата.',
+    'Начертай основата и алеята.',
+    'Довърши малките детайли около сградата.',
+  ],
+  'castle': [
+    'Начертай стените и назъбените кули.',
+    'Добави островърхите покриви на кулите.',
+    'Оформи голямата порта и прозорците.',
+    'Начертай тревата пред замъка.',
+    'Добави основната линия под замъка.',
+    'Довърши малките декоративни акценти.',
+  ],
+  'bakery': [
+    'Начертай стените и покрива на пекарната.',
+    'Оформи прозорците и вратата.',
+    'Добави кантовете на покрива и первазите.',
+    'Начертай раираната тента и табелата.',
+    'Добави основната линия под сградата.',
+    'Довърши малките детайли около витрината.',
+  ],
+  'tower': [
+    'Начертай високото тяло на кулата.',
+    'Добави покрития връх.',
+    'Оформи прозорците по етажите.',
+    'Добави часовника и стрелките.',
+    'Начертай основната линия под кулата.',
+    'Довърши малките детайли около нея.',
+  ],
+  'apartment': [
+    'Начертай високия корпус на блока.',
+    'Добави горната част на сградата.',
+    'Оформи прозорците по етажите.',
+    'Добави балконите.',
+    'Начертай основата и входа.',
+    'Довърши парапетите и детайлите.',
+  ],
+  'robot': [
+    'Начертай главата и тялото на робота.',
+    'Добави антената и лампичката.',
+    'Оформи очите и усмивката.',
+    'Добави ръцете и бутоните.',
+    'Довърши краката и централния бутон.',
+  ],
   'apple': _fruitStageText,
   'pear': _fruitStageText,
   'orange': _fruitStageText,
-  'banana': ['Начертай извитата форма на банана.', 'Добави листенцата в горния край.', 'Покажи светлите отблясъци по кората.', 'Добави малък светъл акцент върху кората.', 'Довърши краищата на банана.'],
-  'grapes': ['Начертай грозда от свързани зърна.', 'Добави листото и дръжката.', 'Покажи малките светли отблясъци.', 'Оформи линията на гроздовата чепка.', 'Довърши дръжката и зърната.'],
-  'strawberry': ['Начертай формата на ягодата.', 'Добави зелената коронка.', 'Разположи семчиците по плода.', 'Оформи малките отблясъци.', 'Довърши дръжката и семената.'],
-  'watermelon': ['Начертай триъгълното парче диня.', 'Добави зелената кора.', 'Нарисувай светлите линии по кората и семките.', 'Добави малък светъл отблясък по динята.', 'Начертай късата дръжка отгоре.'],
-  'peach': ['Начертай формата на прасковата.', 'Добави листото и дръжката.', 'Покажи светлите отблясъци и цепката.', 'Оформи линията по средата.', 'Довърши дръжката и контура.'],
-  'cherry': ['Начертай двете свързани череши.', 'Добави клончетата над плодовете.', 'Покажи светлите отблясъци.', 'Оформи малките цветни акценти.', 'Довърши дръжката.'],
-  'lemon': ['Начертай овалната форма на лимона.', 'Добави листото и дръжката.', 'Покажи светлия отблясък.', 'Оформи малката извивка на кората.', 'Довърши краищата и дръжката.'],
+  'banana': [
+    'Начертай извитата форма на банана.',
+    'Добави листенцата в горния край.',
+    'Покажи светлите отблясъци по кората.',
+    'Добави малък светъл акцент върху кората.',
+    'Довърши краищата на банана.',
+  ],
+  'grapes': [
+    'Начертай грозда от свързани зърна.',
+    'Добави листото и дръжката.',
+    'Покажи малките светли отблясъци.',
+    'Оформи линията на гроздовата чепка.',
+    'Довърши дръжката и зърната.',
+  ],
+  'strawberry': [
+    'Начертай формата на ягодата.',
+    'Добави зелената коронка.',
+    'Разположи семчиците по плода.',
+    'Оформи малките отблясъци.',
+    'Довърши дръжката и семената.',
+  ],
+  'watermelon': [
+    'Начертай триъгълното парче диня.',
+    'Добави зелената кора.',
+    'Нарисувай светлите линии по кората и семките.',
+    'Добави малък светъл отблясък по динята.',
+    'Начертай късата дръжка отгоре.',
+  ],
+  'peach': [
+    'Начертай формата на прасковата.',
+    'Добави листото и дръжката.',
+    'Покажи светлите отблясъци и цепката.',
+    'Оформи линията по средата.',
+    'Довърши дръжката и контура.',
+  ],
+  'cherry': [
+    'Начертай двете свързани череши.',
+    'Добави клончетата над плодовете.',
+    'Покажи светлите отблясъци.',
+    'Оформи малките цветни акценти.',
+    'Довърши дръжката.',
+  ],
+  'lemon': [
+    'Начертай овалната форма на лимона.',
+    'Добави листото и дръжката.',
+    'Покажи светлия отблясък.',
+    'Оформи малката извивка на кората.',
+    'Довърши краищата и дръжката.',
+  ],
   'carrot': _vegetableStageText,
   'tomato': _vegetableStageText,
-  'cucumber': ['Начертай дългата форма на краставицата.', 'Добави малките релефни линии по кората.', 'Оформи светлите точки и шарките.', 'Довърши извивките по кожицата.', 'Добави последните малки детайли.'],
+  'cucumber': [
+    'Начертай дългата форма на краставицата.',
+    'Добави малките релефни линии по кората.',
+    'Оформи светлите точки и шарките.',
+    'Довърши извивките по кожицата.',
+    'Добави последните малки детайли.',
+  ],
   'pepper': _vegetableStageText,
-  'potato': ['Начертай неравната форма на картофа.', 'Добави очичките и кълнчетата.', 'Оформи малките петънца по кората.', 'Довърши светлите линии.', 'Добави фините детайли.'],
-  'broccoli': ['Начертай короната на броколито.', 'Добави дебелото стъбло.', 'Оформи малките розички по короната.', 'Добави светлите шарки по броколито.', 'Довърши линията в основата.'],
-  'onion': ['Начертай формата на лука.', 'Добави зелените пера.', 'Оформи извивките на люспите.', 'Добави линията в основата.', 'Довърши фините линии по лука.'],
-  'cabbage': ['Начертай кръглата форма на зелката.', 'Добави големите външни листа.', 'Оформи жилките на листата.', 'Довърши извивките на листата.', 'Добави последните жилки.'],
-  'corn': ['Начертай кочана на царевицата.', 'Добави листата около него.', 'Нарисувай редовете със зърна.', 'Оформи горния край на кочана.', 'Довърши останалите зърна и листа.'],
-  'pumpkin': ['Начертай формата на тиквата.', 'Добави дръжката.', 'Оформи ребрата по тиквата.', 'Довърши извивките от двете страни.', 'Добави последните линии по кората.'],
-  'christmas_tree': ['Начертай трите зелени нива на елхата.', 'Добави стъблото и звездата на върха.', 'Нарисувай цветните топки.', 'Добави гирлянда по клоните.', 'Оформи още играчки по елхата.', 'Начертай снежната основа.', 'Довърши дребните снежинки и отблясъци.'],
-  'santa': ['Начертай тялото и лицето на Дядо Коледа.', 'Добави червената шапка и помпона.', 'Оформи белия кант на шапката и очите.', 'Добави мустаците и носа.', 'Начертай бялата яка и копчетата.', 'Оформи брадата.', 'Довърши ръцете и долния кант на дрехата.'],
-  'snowflake': ['Начертай трите дълги лъча на снежинката.', 'Добави разклоненията в краищата.', 'Оформи малките раменца на лъчите.', 'Добави симетричните странични клонки.', 'Начертай кръгчето в средата.', 'Довърши малките снежни точки.'],
-  'reindeer': ['Начертай главата и тялото на еленчето.', 'Добави големите уши и рогата.', 'Оформи очите.', 'Добави муцунката и червения нос.', 'Начертай шарфчето и звънчето.', 'Довърши разклоненията на рогата.', 'Добави усмивката и румените бузки.'],
-  'ornament_ball': ['Начертай кръглата топка.', 'Добави металната капачка и закачалката.', 'Оформи двете извити ленти.', 'Добави блестящите кръгчета.', 'Довърши малката извивка и украсата.'],
-  'ornament_star': ['Начертай петте лъча на звездата.', 'Добави кръгчето в средата.', 'Оформи декоративните линии.', 'Добави малките блестящи точки.', 'Довърши връхчето и отблясъците.'],
-  'candy_cane': ['Начертай огънатата форма на бастунчето.', 'Оформи широката бяла захарна лента.', 'Добави първите червени ивици.', 'Довърши останалите ивици.', 'Добави златистите точки и основата.'],
+  'potato': [
+    'Начертай неравната форма на картофа.',
+    'Добави очичките и кълнчетата.',
+    'Оформи малките петънца по кората.',
+    'Довърши светлите линии.',
+    'Добави фините детайли.',
+  ],
+  'broccoli': [
+    'Начертай короната на броколито.',
+    'Добави дебелото стъбло.',
+    'Оформи малките розички по короната.',
+    'Добави светлите шарки по броколито.',
+    'Довърши линията в основата.',
+  ],
+  'onion': [
+    'Начертай формата на лука.',
+    'Добави зелените пера.',
+    'Оформи извивките на люспите.',
+    'Добави линията в основата.',
+    'Довърши фините линии по лука.',
+  ],
+  'cabbage': [
+    'Начертай кръглата форма на зелката.',
+    'Добави големите външни листа.',
+    'Оформи жилките на листата.',
+    'Довърши извивките на листата.',
+    'Добави последните жилки.',
+  ],
+  'corn': [
+    'Начертай кочана на царевицата.',
+    'Добави листата около него.',
+    'Нарисувай редовете със зърна.',
+    'Оформи горния край на кочана.',
+    'Довърши останалите зърна и листа.',
+  ],
+  'pumpkin': [
+    'Начертай формата на тиквата.',
+    'Добави дръжката.',
+    'Оформи ребрата по тиквата.',
+    'Довърши извивките от двете страни.',
+    'Добави последните линии по кората.',
+  ],
+  'christmas_tree': [
+    'Начертай трите зелени нива на елхата.',
+    'Добави стъблото и звездата на върха.',
+    'Нарисувай цветните топки.',
+    'Добави гирлянда по клоните.',
+    'Оформи още играчки по елхата.',
+    'Начертай снежната основа.',
+    'Довърши дребните снежинки и отблясъци.',
+  ],
+  'santa': [
+    'Начертай тялото и лицето на Дядо Коледа.',
+    'Добави червената шапка и помпона.',
+    'Оформи белия кант на шапката и очите.',
+    'Добави мустаците и носа.',
+    'Начертай бялата яка и копчетата.',
+    'Оформи брадата.',
+    'Довърши ръцете и долния кант на дрехата.',
+  ],
+  'snowflake': [
+    'Начертай трите дълги лъча на снежинката.',
+    'Добави разклоненията в краищата.',
+    'Оформи малките раменца на лъчите.',
+    'Добави симетричните странични клонки.',
+    'Начертай кръгчето в средата.',
+    'Довърши малките снежни точки.',
+  ],
+  'reindeer': [
+    'Начертай главата и тялото на еленчето.',
+    'Добави големите уши и рогата.',
+    'Оформи очите.',
+    'Добави муцунката и червения нос.',
+    'Начертай шарфчето и звънчето.',
+    'Довърши разклоненията на рогата.',
+    'Добави усмивката и румените бузки.',
+  ],
+  'ornament_ball': [
+    'Начертай кръглата топка.',
+    'Добави металната капачка и закачалката.',
+    'Оформи двете извити ленти.',
+    'Добави блестящите кръгчета.',
+    'Довърши малката извивка и украсата.',
+  ],
+  'ornament_star': [
+    'Начертай петте лъча на звездата.',
+    'Добави кръгчето в средата.',
+    'Оформи декоративните линии.',
+    'Добави малките блестящи точки.',
+    'Довърши връхчето и отблясъците.',
+  ],
+  'candy_cane': [
+    'Начертай огънатата форма на бастунчето.',
+    'Оформи широката бяла захарна лента.',
+    'Добави първите червени ивици.',
+    'Довърши останалите ивици.',
+    'Добави златистите точки и основата.',
+  ],
 };
 
 class DrawingLesson {
@@ -3476,13 +4116,17 @@ class DrawingLesson {
     required List<String> steps,
     List<String>? teacherPrompts,
     String? rewardText,
-  })  : steps = _stepsForAssets(steps, stepAssets),
-        stepAssets = List<String>.unmodifiable(stepAssets),
-        teacherPrompts = teacherPrompts != null &&
-                teacherPrompts.length == _stepsForAssets(steps, stepAssets).length
-            ? teacherPrompts
-            : _defaultTeacherPrompts(_stepsForAssets(steps, stepAssets)),
-        rewardText = rewardText ?? 'Много добре! Ти завърши картинката и си се справил отлично!';
+  }) : steps = _stepsForAssets(steps, stepAssets),
+       stepAssets = List<String>.unmodifiable(stepAssets),
+       teacherPrompts =
+           teacherPrompts != null &&
+               teacherPrompts.length ==
+                   _stepsForAssets(steps, stepAssets).length
+           ? teacherPrompts
+           : _defaultTeacherPrompts(_stepsForAssets(steps, stepAssets)),
+       rewardText =
+           rewardText ??
+           'Много добре! Ти завърши картинката и си се справил отлично!';
 
   static List<String> _normalizeSteps(List<String> steps, int assetCount) {
     final targetCount = assetCount.clamp(5, 8).toInt();
@@ -3494,9 +4138,14 @@ class DrawingLesson {
       'Провери симетрията и формата.',
     ];
 
-    if (list.length > targetCount) return List<String>.from(list.take(targetCount));
+    if (list.length > targetCount)
+      return List<String>.from(list.take(targetCount));
     for (var i = list.length; i < targetCount; i++) {
-      list.add(filler[(list.length - steps.length).clamp(0, filler.length - 1).toInt()]);
+      list.add(
+        filler[(list.length - steps.length)
+            .clamp(0, filler.length - 1)
+            .toInt()],
+      );
     }
 
     return list;
@@ -3525,7 +4174,10 @@ class DrawingLesson {
 
   int get starCount => (steps.length - 2).clamp(3, 5).toInt();
 
-  static List<String> _stepsForAssets(List<String> providedSteps, List<String> assets) {
+  static List<String> _stepsForAssets(
+    List<String> providedSteps,
+    List<String> assets,
+  ) {
     if (assets.isNotEmpty) {
       final segments = assets.first.split('/');
       final slug = segments.length > 2 ? segments[2] : '';

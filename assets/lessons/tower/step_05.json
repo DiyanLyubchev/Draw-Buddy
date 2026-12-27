@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M160 144 H352 V414 H160 Z",
+      "fill": "#A895C2",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#B9AACE",
+        "#9584AA"
+      ]
+    },
+    {
+      "path": "M198 144 V90 Q256 40 314 90 V144 Z",
+      "fill": "#D89E6A",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#E0B188",
+        "#BE8B5E"
+      ]
+    },
+    {
+      "path": "M180 179 H226 V222 H180 Z M286 179 H332 V222 H286 Z M180 250 H226 V293 H180 Z M286 250 H332 V293 H286 Z M180 321 H226 V364 H180 Z M286 321 H332 V364 H286 Z",
+      "fill": "#B8DCE7",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#C6E3EC",
+        "#A2C1CA"
+      ]
+    },
+    {
+      "path": "M229 181 C229 165.88 240.88 154 256 154 C271.12 154 283 165.88 283 181 C283 196.12 271.12 208 256 208 C240.88 208 229 196.12 229 181 Z",
+      "fill": "#F2D071",
+      "stroke": "#49372F",
+      "strokeWidth": 4.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#F5D98D",
+        "#D4B664"
+      ]
+    },
+    {
+      "path": "M256 159 V181 L273 190",
+      "fill": null,
+      "stroke": "#FFF8E8",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M145 425 H367",
+      "fill": null,
+      "stroke": "#E0C28D",
+      "strokeWidth": 4.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M385 394 C385 391.2 387.2 389 390 389 C392.8 389 395 391.2 395 394 C395 396.8 392.8 399 390 399 C387.2 399 385 396.8 385 394 Z",
+      "fill": "#F2CE69",
+      "stroke": "#49372F",
+      "strokeWidth": 4.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#F5D887",
+        "#D4B55D"
+      ]
+    }
+  ]
+}

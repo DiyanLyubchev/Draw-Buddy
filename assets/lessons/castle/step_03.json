@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M89 185 H160 V125 H225 V180 H287 V125 H352 V185 H423 V414 H89 Z",
+      "fill": "#B69BD0",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#C5AFD9",
+        "#A189B6"
+      ]
+    },
+    {
+      "path": "M89 185 L124 120 L160 185 Z M352 185 L388 120 L423 185 Z",
+      "fill": "#D4B5E4",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#DDC4E9",
+        "#BB9FC7"
+      ]
+    },
+    {
+      "path": "M222 414 V306 Q256 260 290 306 V414 Z",
+      "fill": "#765D68",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#917D86",
+        "#6A535D"
+      ]
+    },
+    {
+      "path": "M130 227 H174 V271 H130 Z M338 227 H382 V271 H338 Z",
+      "fill": "#B8DCE7",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#C6E3EC",
+        "#A2C1CA"
+      ]
+    }
+  ]
+}

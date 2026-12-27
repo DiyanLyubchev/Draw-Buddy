@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "viewBox": {
+    "width": 512.0,
+    "height": 512.0
+  },
+  "background": "#FFF8EF",
+  "shapes": [
+    {
+      "path": "M115 302 H397 L365 368 Q256 410 147 368 Z",
+      "fill": "#57B3C5",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#79C2D1",
+        "#4F9DAC"
+      ]
+    },
+    {
+      "path": "M224 207 H318 L351 302 H190 Z",
+      "fill": "#C8E5EF",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#D3EAF2",
+        "#B0C8D1"
+      ]
+    },
+    {
+      "path": "M250 207 V127 H265 V207 Z",
+      "fill": "#9A704E",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#AE8D71",
+        "#896446"
+      ]
+    },
+    {
+      "path": "M252 139 L252 264 L168 264 Z",
+      "fill": "#F7E9C8",
+      "stroke": "#49372F",
+      "strokeWidth": 5.0,
+      "strokeVisible": true,
+      "opacity": 0.98,
+      "fillGradient": [
+        "#F9EDD3",
+        "#D9CCAF"
+      ]
+    },
+    {
+      "path": "M172 337 Q205 355 238 337 M274 337 Q307 355 340 337",
+      "fill": null,
+      "stroke": "#FFF7E8",
+      "strokeWidth": 7.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    },
+    {
+      "path": "M120 397 Q158 382 196 397 T272 397 T348 397 T416 397",
+      "fill": null,
+      "stroke": "#70BBD2",
+      "strokeWidth": 6.0,
+      "strokeVisible": true,
+      "opacity": 0.98
+    }
+  ]
+}
