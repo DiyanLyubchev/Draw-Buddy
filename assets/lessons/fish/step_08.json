@@ -209,6 +209,30 @@
                        "strokeWidth":  4,
                        "strokeVisible":  true,
                        "opacity":  0.72
+                   },
+                   {
+                       "path":  "M 404 114 C 401 110 385 99 385 91 C 385 83 396 81 404 90 C 412 81 423 83 423 91 C 423 99 407 110 404 114 Z",
+                       "fill":  "#F26B83",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  3,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#FF9CAC",
+                                            "#E95772"
+                                        ]
+                   },
+                   {
+                       "path":  "M 442 145 C 439 142 428 134 428 128 C 428 122 436 120 442 127 C 448 120 456 122 456 128 C 456 134 445 142 442 145 Z",
+                       "fill":  "#F49AA8",
+                       "stroke":  "#49372F",
+                       "strokeWidth":  2.5,
+                       "strokeVisible":  true,
+                       "opacity":  0.98,
+                       "fillGradient":  [
+                                            "#FFC0C8",
+                                            "#E78191"
+                                        ]
                    }
                ]
 }
