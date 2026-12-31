@@ -4,39 +4,52 @@
     "width": 512.0,
     "height": 512.0
   },
-  "background": "#F3EEE8",
+  "background": "#F7F2EC",
   "shapes": [
     {
-      "path": "M 139 330 C 124 317 108 326 110 343 C112 359 127 366 141 356 Q150 347 139 330 Z",
-      "fill": "#FFF9F2",
-      "stroke": "#4B4039",
-      "strokeWidth": 3,
-      "strokeVisible": true,
-      "opacity": 1
+      "path": "M 190 350 C 186 372 188 397 194 408 Q199 416 210 414 Q221 412 222 401 L222 359 Z",
+      "fill": "#F9F6F0",
+      "stroke": null,
+      "strokeWidth": 1,
+      "strokeVisible": false,
+      "opacity": 1,
+      "part": "hindleg_fill"
     },
     {
-      "path": "M 148 303 C 159 257 217 235 285 247 C 337 256 371 291 370 337 C369 383 332 408 269 409 C208 412 160 391 146 356 C139 339 140 320 148 303 Z",
-      "fill": "#F3EEE8",
+      "path": "M 243 352 C 242 374 244 398 249 408 Q254 416 265 413 Q274 410 273 399 L270 355 Z",
+      "fill": "#F9F6F0",
+      "stroke": null,
+      "strokeWidth": 1,
+      "strokeVisible": false,
+      "opacity": 1,
+      "part": "hindleg_fill"
+    },
+    {
+      "path": "M 140 326 C 124 314 108 325 111 341 C114 356 130 364 143 354 Q151 346 140 326 Z",
+      "fill": "#FFFEFA",
+      "stroke": "#4B4039",
+      "strokeWidth": 3.3,
+      "strokeVisible": true,
+      "opacity": 1,
+      "part": "tail"
+    },
+    {
+      "path": "M 143 327 C 147 281 183 254 234 249 C286 243 337 260 363 292 C381 314 388 343 374 367 C357 396 319 408 268 410 C215 412 168 393 149 362 C143 351 140 339 143 327 Z",
+      "fill": "#FFFEFA",
       "stroke": "#4B4039",
       "strokeWidth": 4,
       "strokeVisible": true,
-      "opacity": 1
+      "opacity": 1,
+      "part": "body"
     },
     {
-      "path": "M 158 333 C 161 302 185 281 216 284 C 247 287 263 313 260 345 C258 378 235 397 206 395 C177 393 156 369 158 333 Z",
-      "fill": "#D8C7B4",
-      "stroke": "#8D7967",
+      "path": "M 158 340 C 160 307 184 285 213 286 C 242 287 261 312 260 342 C 259 374 239 395 210 395 C 180 395 158 371 158 340 Z",
+      "fill": "#EAE2D7",
+      "stroke": "#B0A191",
       "strokeWidth": 2.8,
       "strokeVisible": true,
-      "opacity": 1
-    },
-    {
-      "path": "M 191 369 C 188 384 190 400 196 408 Q201 416 212 414 Q223 412 224 401 L224 368 Z",
-      "fill": "#FFF9F2",
-      "stroke": "#4B4039",
-      "strokeWidth": 3.2,
-      "strokeVisible": true,
-      "opacity": 1
+      "opacity": 1,
+      "part": "haunch"
     }
   ]
 }
